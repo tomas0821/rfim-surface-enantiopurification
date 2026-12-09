@@ -9,11 +9,14 @@ authors:
 license: CC-BY-4.0
 version: "1.1"
 date-released: 2026-12-09
-doi: 10.5281/zenodo.25011312
+doi: 10.5281/zenodo.25027558
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25027558
+    description: "Version 1.1, the files behind the paper"
+  - type: doi
     value: 10.5281/zenodo.25011312
-    description: "Version 1.0, the files behind the paper"
+    description: "Version 1.0"
   - type: doi
     value: 10.5281/zenodo.25011311
     description: "All versions (concept DOI)"
