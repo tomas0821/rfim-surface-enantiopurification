@@ -1,0 +1,6 @@
+p=1.0: first flipped region at 1.02*Delta*: median 1035 spins (min 33, max 7789), fraction single-spin 0.00, mean share of dangling (<=1 nbr) spins in it 0.00
+p=0.9: first flipped region at 1.02*Delta*: median 2 spins (min 1, max 1009), fraction single-spin 0.40, mean share of dangling (<=1 nbr) spins in it 0.60
+p=0.8: first flipped region at 1.02*Delta*: median 4 spins (min 2, max 1312), fraction single-spin 0.00, mean share of dangling (<=1 nbr) spins in it 0.32
+G1 run: realisations 3500  max-flow solves 17499
+P_FM(96, 0.8862) = 0.225
+P_FM(128, 0.8862) = 0.055

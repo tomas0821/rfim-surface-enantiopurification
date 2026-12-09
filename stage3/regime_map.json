@@ -1,0 +1,276 @@
+{
+ "fits": {
+  "1": {
+   "A": 1.8665109105236224,
+   "C": 8.552043825893069
+  },
+  "5": {
+   "A": 2.0281433707929843,
+   "C": 20.161173882674255
+  },
+  "20": {
+   "A": 2.257976590577469,
+   "C": 46.89904972148336
+  },
+  "50": {
+   "A": 2.7356666435818786,
+   "C": 68.86806078596946
+  }
+ },
+ "gauss": {
+  "A": 1.8733480069127206,
+  "C": 7.233002842055247
+ },
+ "T_rep": 1.5,
+ "sigma_ratio2_T_rep": 0.35407813395478555,
+ "L_target_sites": 1000.0,
+ "boundary_Delta_eff": {
+  "1": {
+   "T0": 0.6260939347855503,
+   "T_rep": 0.372553845482024
+  },
+  "5": {
+   "T0": 0.7207665283628325,
+   "T_rep": 0.4288882656693945
+  },
+  "20": {
+   "T0": 0.8590455404132115,
+   "T_rep": 0.5111704518184572
+  },
+  "50": {
+   "T0": 1.011169626108283,
+   "T_rep": 0.601691074950748
+  }
+ },
+ "systems": [
+  {
+   "molecule": "PO",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 1,
+   "log10_Lb_min": 16351.557474316734,
+   "log10_Lb_max": 583966.0703357632,
+   "log10_Lb_min_T_rep": 5790.331002101085,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "PO",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 20,
+   "log10_Lb_min": 990.6642954594747,
+   "log10_Lb_max": 35323.715211128336,
+   "log10_Lb_min_T_rep": 351.8520065090693,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "PO",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 1,
+   "log10_Lb_min": 686.9404651120826,
+   "log10_Lb_max": 14701.111966938211,
+   "log10_Lb_min_T_rep": 243.83264236550642,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "PO",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 20,
+   "log10_Lb_min": 43.16545396534376,
+   "log10_Lb_max": 890.8345195210368,
+   "log10_Lb_min_T_rep": 16.36338478850631,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "3-MCH",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 1,
+   "log10_Lb_min": 1070.9297302381167,
+   "log10_Lb_max": 145992.21663637913,
+   "log10_Lb_min_T_rep": 379.7948448200019,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "3-MCH",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 20,
+   "log10_Lb_min": 66.39164479013766,
+   "log10_Lb_max": 8832.182175814363,
+   "log10_Lb_min_T_rep": 24.587271094627102,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "3-MCH",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 1,
+   "log10_Lb_min": 45.82499356220351,
+   "log10_Lb_max": 3675.9770441729006,
+   "log10_Lb_min_T_rep": 16.82767254958278,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "3-MCH",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 20,
+   "log10_Lb_min": 4.386582691278916,
+   "log10_Lb_max": 223.96200291253703,
+   "log10_Lb_min_T_rep": 2.6326344109125923,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Asp, Cu(3,1,17)-type kinks",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 1,
+   "log10_Lb_min": 4.67095626609197,
+   "log10_Lb_max": 116.61376655798054,
+   "log10_Lb_min_T_rep": 2.255927819069957,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Asp, Cu(3,1,17)-type kinks",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 20,
+   "log10_Lb_min": 1.8973164271909326,
+   "log10_Lb_max": 8.668352259272664,
+   "log10_Lb_min_T_rep": 1.7512396572077185,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Asp, (111)-terrace kinks (bound)",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 1,
+   "log10_Lb_min": 11707.592862416444,
+   "log10_Lb_max": 418106.1494081857,
+   "log10_Lb_min_T_rep": 4146.004678167369,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Asp, (111)-terrace kinks (bound)",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 20,
+   "log10_Lb_min": 709.7668380157528,
+   "log10_Lb_max": 25291.418677044938,
+   "log10_Lb_min_T_rep": 252.39235894475243,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Asp, (111)-terrace kinks (bound)",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 1,
+   "log10_Lb_min": 492.09784399181194,
+   "log10_Lb_max": 10525.912942932413,
+   "log10_Lb_min_T_rep": 174.84313066438168,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Asp, (111)-terrace kinks (bound)",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 20,
+   "log10_Lb_min": 31.380093514037725,
+   "log10_Lb_max": 638.2910812787646,
+   "log10_Lb_min_T_rep": 12.19044635192334,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "ML",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 1,
+   "log10_Lb_min": 69.38970569399964,
+   "log10_Lb_max": 3315.8026708826724,
+   "log10_Lb_min_T_rep": 25.17142184839085,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "ML",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 20,
+   "log10_Lb_min": 5.811931133050564,
+   "log10_Lb_max": 202.17629303990904,
+   "log10_Lb_min_T_rep": 3.1373191274104584,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "ML",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 1,
+   "log10_Lb_min": 3.8042849980216724,
+   "log10_Lb_max": 84.37745214426816,
+   "log10_Lb_min_T_rep": 1.949058473719398,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "ML",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 20,
+   "log10_Lb_min": 1.844894461050916,
+   "log10_Lb_max": 6.718488400929673,
+   "log10_Lb_min_T_rep": 1.7326781852586204,
+   "frozen_kinks": false
+  },
+  {
+   "molecule": "Cys/Au",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 1,
+   "log10_Lb_min": 6.427696789830548,
+   "log10_Lb_max": 197.20924139048336,
+   "log10_Lb_min_T_rep": 2.877951225558065,
+   "frozen_kinks": true
+  },
+  {
+   "molecule": "Cys/Au",
+   "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
+   "ell": 20,
+   "log10_Lb_min": 2.0035756233187416,
+   "log10_Lb_max": 13.543295514418555,
+   "log10_Lb_min_T_rep": 1.788863715088189,
+   "frozen_kinks": true
+  },
+  {
+   "molecule": "Cys/Au",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 1,
+   "log10_Lb_min": 1.1626449617367616,
+   "log10_Lb_max": 5.872963716517212,
+   "log10_Lb_min_T_rep": 1.0137114990913847,
+   "frozen_kinks": true
+  },
+  {
+   "molecule": "Cys/Au",
+   "surface": "vicinal, steps 1\u20133 nm apart",
+   "ell": 20,
+   "log10_Lb_min": 1.6851107349276588,
+   "log10_Lb_max": 1.9700217264061002,
+   "log10_Lb_min_T_rep": 1.676102261676555,
+   "frozen_kinks": true
+  }
+ ],
+ "vacancies": {
+  "gauss|1e+03": {
+   "1.0": 1.0,
+   "0.9": 0.6899427353815806,
+   "0.8": 0.41822632231253165,
+   "0.7": 0.18812889262569818
+  },
+  "gauss|1e+06": {
+   "1.0": 1.0,
+   "0.9": 0.6656796341671359,
+   "0.8": 0.3855595805003065,
+   "0.7": 0.16187570303733417
+  },
+  "lines_l20|1e+03": {
+   "1.0": 1.0,
+   "0.9": 0.6433700474899346,
+   "0.8": 0.3966435231225413,
+   "0.7": 0.1964307390222741
+  },
+  "lines_l20|1e+06": {
+   "1.0": 1.0,
+   "0.9": 0.6248567508742292,
+   "0.8": 0.3814582088370998,
+   "0.7": 0.18785613143041985
+  }
+ },
+ "drift_boundary_spread_rel": {
+  "1e+03": 0.012567182302120061,
+  "1e+06": 0.04130372308285546,
+  "1e+09": 0.04919402832555986
+ }
+}

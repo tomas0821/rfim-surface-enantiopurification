@@ -1,0 +1,19 @@
+ground_state matched exhaustive enumeration in 300/300 instances (exact integer energies)
+delta_star matched enumerated min-ratio in 80/80 instances (rel. tol 2e-3)
+delta_star on the largest diluted cluster matched enumeration in 40/40 instances
+L = 512, Delta = 3 solve: no int32 overflow
+wide ground_state matched exhaustive enumeration in 120/120 instances (scales up to 1e9, H down to 1e-6)
+int32 and wide graphs agree (same scale) in 10/10 instances
+L = 1024 wide solve at scale 1e+09: energy = cut check passed, 3.1 s
+L = 256 m(H) non-decreasing over the log grid: True; m(0) 0.0478, m(1e-4) 0.0486, m(0.3) 1.0000
+AMPLOG-TESTS PASSED
+2026-12-07 19:57:34 start: 1400 realisations to do; window None; workers 28; solver bk
+2026-12-07 19:57:42 200/1400 done (0 errors), 8 s; last amplog_gauss_D1.15 L=128
+2026-12-07 19:57:50 400/1400 done (0 errors), 17 s; last amplog_lines_l20_D0.86 L=128
+2026-12-07 19:58:34 600/1400 done (0 errors), 61 s; last amplog_gauss_D0.86 L=256
+2026-12-07 19:59:19 800/1400 done (0 errors), 105 s; last amplog_lines_l20_D0.86 L=256
+2026-12-07 20:02:59 1000/1400 done (0 errors), 325 s; last amplog_gauss_D0.86 L=512
+2026-12-07 20:07:12 1200/1400 done (0 errors), 579 s; last amplog_lines_l20_D0.86 L=512
+2026-12-07 20:30:03 1400/1400 done (0 errors), 1950 s; last amplog_lines_l20_D0.86 L=1024
+2026-12-07 20:30:03 finished: 1400 realisations, 0 errors, 1950 s
+AMPLOG DONE

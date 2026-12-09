@@ -1,0 +1,50 @@
+G3: L = 64, Delta = 0.65, 24 realisations, 96 hot/cold pairs
+exact ground states: <|m_gs|> = 1.00000 (min 1.0000); |E(real fields) - E(discretised cut)| <= 4.3e-07 per site (field rounding; the solver asserts energy = cut exactly in integers)
+
+T = 0.5:
+  <|m|>  last bin: hot 0.48780±0.06457  cold 0.99999±0.00000  paired diff -0.51219±0.06457
+         drift (hot): bin2-bin0 +0.08005±0.01598, bin2-bin1 +0.03199±0.00914
+         drift (cold): bin2-bin0 +0.00000±0.00000, bin2-bin1 +0.00000±0.00000
+  <E>    last bin: hot -1.96836±0.00505  cold -2.00729±0.00126  paired diff +0.03893±0.00457
+         drift (hot): bin2-bin0 -0.01009±0.00208, bin2-bin1 -0.00312±0.00085
+         drift (cold): bin2-bin0 -0.00000±0.00000, bin2-bin1 -0.00000±0.00000
+  tau_int(|m|) in last bin: median 5 sweeps, max 8099
+  disagreeing realisations (|d<|m|>| > 0.05 and > 4 sigma_tau): 21 of 24
+  GATE at T = 0.5: FAIL  (agree=False, no drift=False, trapped=21)   [extrapolation point; not a gate temperature]
+
+T = 0.75:
+  <|m|>  last bin: hot 0.66856±0.06710  cold 0.99978±0.00000  paired diff -0.33121±0.06710
+         drift (hot): bin2-bin0 +0.08314±0.02407, bin2-bin1 +0.04336±0.01421
+         drift (cold): bin2-bin0 -0.00000±0.00000, bin2-bin1 +0.00000±0.00000
+  <E>    last bin: hot -1.98401±0.00492  cold -2.00667±0.00126  paired diff +0.02266±0.00443
+         drift (hot): bin2-bin0 -0.00773±0.00237, bin2-bin1 -0.00358±0.00150
+         drift (cold): bin2-bin0 +0.00001±0.00001, bin2-bin1 -0.00000±0.00000
+  tau_int(|m|) in last bin: median 5 sweeps, max 5861
+  disagreeing realisations (|d<|m|>| > 0.05 and > 4 sigma_tau): 14 of 24
+  GATE at T = 0.75: FAIL  (agree=False, no drift=False, trapped=14)   [extrapolation point; not a gate temperature]
+
+T = 1.0:
+  <|m|>  last bin: hot 0.61433±0.08186  cold 0.99811±0.00002  paired diff -0.38378±0.08185
+         drift (hot): bin2-bin0 +0.06736±0.02965, bin2-bin1 +0.02820±0.01486
+         drift (cold): bin2-bin0 -0.00000±0.00001, bin2-bin1 +0.00000±0.00001
+  <E>    last bin: hot -1.97796±0.00543  cold -2.00176±0.00128  paired diff +0.02380±0.00475
+         drift (hot): bin2-bin0 -0.01003±0.00319, bin2-bin1 -0.00253±0.00110
+         drift (cold): bin2-bin0 +0.00001±0.00002, bin2-bin1 +0.00000±0.00002
+  tau_int(|m|) in last bin: median 6 sweeps, max 8493
+  disagreeing realisations (|d<|m|>| > 0.05 and > 4 sigma_tau): 13 of 24
+  GATE at T = 1.0: FAIL  (agree=False, no drift=False, trapped=13)
+
+T = 1.5:
+  <|m|>  last bin: hot 0.69501±0.06578  cold 0.82106±0.04891  paired diff -0.12605±0.04778
+         drift (hot): bin2-bin0 +0.01937±0.02025, bin2-bin1 +0.01211±0.01304
+         drift (cold): bin2-bin0 -0.03109±0.02075, bin2-bin1 -0.01977±0.01578
+  <E>    last bin: hot -1.91268±0.00563  cold -1.92207±0.00427  paired diff +0.00939±0.00375
+         drift (hot): bin2-bin0 -0.00224±0.00119, bin2-bin1 -0.00098±0.00077
+         drift (cold): bin2-bin0 +0.00157±0.00151, bin2-bin1 +0.00081±0.00100
+  tau_int(|m|) in last bin: median 302 sweeps, max 7343
+  disagreeing realisations (|d<|m|>| > 0.05 and > 4 sigma_tau): 6 of 24
+  GATE at T = 1.5: FAIL  (agree=True, no drift=True, trapped=6)
+
+T -> 0 (cold starts; near-trivially met, since a cold start below T = 1 never leaves the ground state): linear (T <= 0.75) 1.00043, quadratic (all T) 0.84210, exact <|m_gs|> = 1.00000 ± 0.00000
+
+G3 verdict: T = 1.0: FAIL, T = 1.5: FAIL

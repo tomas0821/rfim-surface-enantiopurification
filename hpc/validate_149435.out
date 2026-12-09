@@ -1,0 +1,16 @@
+node cn002
+CPU(s):                                  64
+Model name:                              Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz
+CPU(s) scaling MHz:                      91%
+solver bk
+ground_state matched exhaustive enumeration in 300/300 instances (exact integer energies)
+delta_star matched enumerated min-ratio in 80/80 instances (rel. tol 2e-3)
+delta_star on the largest diluted cluster matched enumeration in 40/40 instances
+L = 512, Delta = 3 solve: no int32 overflow
+   same seed -> same field pattern at p = 1 and p = 0.8 (common random numbers)
+all Stage 1 tests passed
+2026-12-07 17:30:19 start: 18 realisations to do; window None; workers 8; solver bk
+2026-12-07 17:30:19 finished: 18 realisations, 0 errors, 0 s
+reproducibility: 18 realisations compared, 0 mismatches
+L=1024 Delta* 0.6107 in 7 solves, 34.1 s (local: 0.6107, 7 solves, 26.8 s)
+done

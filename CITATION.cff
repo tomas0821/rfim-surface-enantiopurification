@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the archived release."
+title: "Data and code for: Robustness and limits of adsorption-induced enantiopurification on defective and stepped surfaces: a random-field Ising study"
+authors:
+  - family-names: Rojas
+    given-names: Tomas
+    affiliation: "Universidad de Costa Rica"
+    orcid: "https://orcid.org/0000-0001-5745-4255"
+license: CC-BY-4.0
+version: "1.0"
+date-released: 2026-12-08
+repository-code: "https://github.com/tomas0821/rfim-surface-enantiopurification"
+keywords:
+  - random-field Ising model
+  - enantiopurification
+  - chiral surfaces
+  - minimum cut
+  - GPU Monte Carlo

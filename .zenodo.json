@@ -1,0 +1,26 @@
+{
+  "upload_type": "dataset",
+  "title": "Data and code for: Robustness and limits of adsorption-induced enantiopurification on defective and stepped surfaces: a random-field Ising study",
+  "creators": [
+    {
+      "name": "Rojas, Tomas",
+      "affiliation": "Universidad de Costa Rica (CICIMA; Sede de Occidente)",
+      "orcid": "0000-0001-5745-4255"
+    }
+  ],
+  "description": "Exact minimum-cut ground-state solver with Dinkelbach breakup thresholds, GPU Metropolis, parallel-tempering and thermodynamic-integration code, every per-realization result (JSON lines) and the analysis and figure scripts behind a random-field Ising study of adsorption-induced enantiopurification on surfaces with vacancies and chiral step kinks. See README.md.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "random-field Ising model",
+    "enantiopurification",
+    "chiral surfaces",
+    "step kinks",
+    "site dilution",
+    "minimum cut",
+    "GPU Monte Carlo",
+    "parallel tempering",
+    "thermodynamic integration"
+  ],
+  "version": "1.0"
+}

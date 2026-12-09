@@ -1,0 +1,30 @@
+figure: /home/tomas/research-current/random-field-ising-surface-enantiopurification/figures/regime_map.png
+drift of A: relative spread of the point-field boundary Δ_eff at L_b = 10³/10⁶/10⁹ sites: 1.3 %, 4.1 %, 4.9 %
+fits: ℓ=1: A 1.87 C 8.6, ℓ=5: A 2.03 C 20.2, ℓ=20: A 2.26 C 46.9, ℓ=50: A 2.74 C 68.9
+(σ(T)/2J)² at T = 1.5: 0.354
+ℓ =  1: boundary Δ_eff (L_b = 10³ sites) 0.626 at T = 0, 0.373 at T = 1.5
+ℓ =  5: boundary Δ_eff (L_b = 10³ sites) 0.721 at T = 0, 0.429 at T = 1.5
+ℓ = 20: boundary Δ_eff (L_b = 10³ sites) 0.859 at T = 0, 0.511 at T = 1.5
+ℓ = 50: boundary Δ_eff (L_b = 10³ sites) 1.011 at T = 0, 0.602 at T = 1.5
+PO                     flat (111), 0.1–0.5° miscut    ℓ= 1  log10 L_b   1.64e+04 …   5.84e+05   (T = 1.5: min 5.79e+03)
+PO                     flat (111), 0.1–0.5° miscut    ℓ=20  log10 L_b        991 …   3.53e+04   (T = 1.5: min 352)
+PO                     vicinal, steps 1–3 nm apart    ℓ= 1  log10 L_b        687 …   1.47e+04   (T = 1.5: min 244)
+PO                     vicinal, steps 1–3 nm apart    ℓ=20  log10 L_b       43.2 …        891   (T = 1.5: min 16.4)
+3-MCH                  flat (111), 0.1–0.5° miscut    ℓ= 1  log10 L_b   1.07e+03 …   1.46e+05   (T = 1.5: min 380)
+3-MCH                  flat (111), 0.1–0.5° miscut    ℓ=20  log10 L_b       66.4 …   8.83e+03   (T = 1.5: min 24.6)
+3-MCH                  vicinal, steps 1–3 nm apart    ℓ= 1  log10 L_b       45.8 …   3.68e+03   (T = 1.5: min 16.8)
+3-MCH                  vicinal, steps 1–3 nm apart    ℓ=20  log10 L_b       4.39 …        224   (T = 1.5: min 2.63)
+Asp, Cu(3,1,17)-type kinks vicinal, steps 1–3 nm apart    ℓ= 1  log10 L_b       4.67 …        117   (T = 1.5: min 2.26)
+Asp, Cu(3,1,17)-type kinks vicinal, steps 1–3 nm apart    ℓ=20  log10 L_b        1.9 …       8.67   (T = 1.5: min 1.75)
+Asp, (111)-terrace kinks (bound) flat (111), 0.1–0.5° miscut    ℓ= 1  log10 L_b   1.17e+04 …   4.18e+05   (T = 1.5: min 4.15e+03)
+Asp, (111)-terrace kinks (bound) flat (111), 0.1–0.5° miscut    ℓ=20  log10 L_b        710 …   2.53e+04   (T = 1.5: min 252)
+Asp, (111)-terrace kinks (bound) vicinal, steps 1–3 nm apart    ℓ= 1  log10 L_b        492 …   1.05e+04   (T = 1.5: min 175)
+Asp, (111)-terrace kinks (bound) vicinal, steps 1–3 nm apart    ℓ=20  log10 L_b       31.4 …        638   (T = 1.5: min 12.2)
+ML                     flat (111), 0.1–0.5° miscut    ℓ= 1  log10 L_b       69.4 …   3.32e+03   (T = 1.5: min 25.2)
+ML                     flat (111), 0.1–0.5° miscut    ℓ=20  log10 L_b       5.81 …        202   (T = 1.5: min 3.14)
+ML                     vicinal, steps 1–3 nm apart    ℓ= 1  log10 L_b        3.8 …       84.4   (T = 1.5: min 1.95)
+ML                     vicinal, steps 1–3 nm apart    ℓ=20  log10 L_b       1.84 …       6.72   (T = 1.5: min 1.73)
+Cys/Au                 flat (111), 0.1–0.5° miscut    ℓ= 1  log10 L_b       6.43 …        197   (T = 1.5: min 2.88)  [frozen kinks]
+Cys/Au                 flat (111), 0.1–0.5° miscut    ℓ=20  log10 L_b          2 …       13.5   (T = 1.5: min 1.79)  [frozen kinks]
+Cys/Au                 vicinal, steps 1–3 nm apart    ℓ= 1  log10 L_b       1.16 …       5.87   (T = 1.5: min 1.01)  [frozen kinks]
+Cys/Au                 vicinal, steps 1–3 nm apart    ℓ=20  log10 L_b       1.69 …       1.97   (T = 1.5: min 1.68)  [frozen kinks]

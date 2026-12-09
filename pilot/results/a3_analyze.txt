@@ -1,0 +1,56 @@
+A3 criterion prototype: 4120 realisations; sizes [32, 64, 128, 256]; p [1.0, 0.9, 0.8, 0.7]
+G1 reference (p = 1, P_FM, L >= 32): A = 2.131, C = 4.66
+
+p = 1.0
+  criterion         L=32             L=64             L=128            L=256           A       C
+  P_FM           1.0431±0.0059  0.9042±0.0037  0.8072±0.0054  0.7249±0.0060   2.12±0.07  4.67
+  P_FM(core)     1.0431±0.0055  0.9042±0.0038  0.8072±0.0051  0.7249±0.0064   2.12±0.07  4.67
+  domain(1%)     1.0668±0.0063  0.9156±0.0044  0.8182±0.0052  0.7286±0.0054   2.09±0.06  5.25
+  domain(5%)     1.1007±0.0080  0.9400±0.0054  0.8383±0.0052  0.7439±0.0054   2.14±0.06  5.63
+  domain(10%)    1.1409±0.0088  0.9665±0.0072  0.8527±0.0049  0.7525±0.0068   2.10±0.07  6.61
+  mag(0.9)       1.0153±0.0078  0.8779±0.0048  0.7816±0.0072  0.7072±0.0061   2.02±0.07  4.57
+  mag(0.5)       1.2625±0.0106  1.0619±0.0074  0.9181±0.0090  0.7905±0.0112   2.15±0.10  8.93
+  L=  32: n=400  cluster 1.000 of sites; isolated 0.0000, dangling 0.0000, appendage 0.0000; P_FM breakups that are appendage-only 0.00
+  L=  64: n=400  cluster 1.000 of sites; isolated 0.0000, dangling 0.0000, appendage 0.0000; P_FM breakups that are appendage-only 0.00
+  L= 128: n=200  cluster 1.000 of sites; isolated 0.0000, dangling 0.0000, appendage 0.0000; P_FM breakups that are appendage-only 0.00
+  L= 256: n= 60  cluster 1.000 of sites; isolated 0.0000, dangling 0.0000, appendage 0.0000; P_FM breakups that are appendage-only 0.00
+
+p = 0.9
+  criterion         L=32             L=64             L=128           A       C
+  P_FM           0.7267±0.0071  0.5485±0.0093  0.4285±0.0062   0.39±0.02  15.98
+  P_FM(core)     0.7531±0.0057  0.6169±0.0039  0.5349±0.0046   0.80±0.03  7.80
+  domain(1%)     0.8094±0.0069  0.6802±0.0044  0.5870±0.0041   1.01±0.04  6.99
+  domain(5%)     0.8619±0.0083  0.7119±0.0044  0.6077±0.0056   1.02±0.04  8.28
+  domain(10%)    0.8949±0.0093  0.7379±0.0063  0.6254±0.0067   1.06±0.05  8.72
+  mag(0.9)       0.7630±0.0088  0.6387±0.0064  0.5593±0.0060   0.94±0.05  6.41
+  mag(0.5)       1.0319±0.0113  0.8103±0.0064  0.6775±0.0059   1.12±0.04  11.34
+  L=  32: n=400  cluster 0.901 of sites; isolated 0.0001, dangling 0.0032, appendage 0.0034; P_FM breakups that are appendage-only 0.17
+  L=  64: n=400  cluster 0.900 of sites; isolated 0.0001, dangling 0.0037, appendage 0.0038; P_FM breakups that are appendage-only 0.45
+  L= 128: n=200  cluster 0.900 of sites; isolated 0.0001, dangling 0.0036, appendage 0.0037; P_FM breakups that are appendage-only 0.73
+
+p = 0.8
+  criterion         L=32             L=64             L=128            L=256           A       C
+  P_FM           0.4482±0.0059  0.3496±0.0038  0.2593±0.0049  0.2010±0.0069   0.11±0.01  22.64
+  P_FM(core)     0.5162±0.0070  0.3944±0.0045  0.3045±0.0046  0.2263±0.0055   0.13±0.01  23.28
+  domain(1%)     0.5465±0.0050  0.4464±0.0039  0.3746±0.0037  0.3185±0.0037   0.32±0.01  11.88
+  domain(5%)     0.5999±0.0059  0.4793±0.0051  0.3929±0.0039  0.3311±0.0068   0.33±0.02  14.06
+  domain(10%)    0.6446±0.0093  0.5068±0.0056  0.4114±0.0047  0.3394±0.0062   0.33±0.02  15.93
+  mag(0.9)       0.5274±0.0059  0.4221±0.0044  0.3554±0.0027  0.3066±0.0029   0.30±0.01  11.62
+  mag(0.5)       0.7424±0.0091  0.5687±0.0063  0.4504±0.0052  0.3706±0.0054   0.38±0.01  17.80
+  L=  32: n=400  cluster 0.799 of sites; isolated 0.0022, dangling 0.0254, appendage 0.0290; P_FM breakups that are appendage-only 0.41
+  L=  64: n=400  cluster 0.798 of sites; isolated 0.0020, dangling 0.0253, appendage 0.0292; P_FM breakups that are appendage-only 0.48
+  L= 128: n=200  cluster 0.799 of sites; isolated 0.0020, dangling 0.0253, appendage 0.0290; P_FM breakups that are appendage-only 0.51
+  L= 256: n= 60  cluster 0.798 of sites; isolated 0.0021, dangling 0.0254, appendage 0.0291; P_FM breakups that are appendage-only 0.37
+
+p = 0.7
+  criterion         L=32             L=64             L=128           A       C
+  P_FM           0.2744±0.0048  0.1854±0.0025  0.1363±0.0026   0.03±0.00  21.39
+  P_FM(core)     0.2963±0.0047  0.1898±0.0024  0.1381±0.0029   0.03±0.00  22.83
+  domain(1%)     0.2988±0.0051  0.2252±0.0039  0.1861±0.0028   0.08±0.00  13.40
+  domain(5%)     0.3664±0.0051  0.2688±0.0039  0.2046±0.0024   0.08±0.00  17.98
+  domain(10%)    0.3948±0.0060  0.2909±0.0046  0.2139±0.0026   0.09±0.00  19.27
+  mag(0.9)       0.2849±0.0055  0.2222±0.0035  0.1717±0.0040   0.06±0.01  15.44
+  mag(0.5)       0.4805±0.0094  0.3396±0.0046  0.2426±0.0038   0.11±0.01  21.42
+  L=  32: n=400  cluster 0.688 of sites; isolated 0.0172, dangling 0.0726, appendage 0.0988; P_FM breakups that are appendage-only 0.26
+  L=  64: n=400  cluster 0.689 of sites; isolated 0.0168, dangling 0.0718, appendage 0.0973; P_FM breakups that are appendage-only 0.11
+  L= 128: n=200  cluster 0.688 of sites; isolated 0.0171, dangling 0.0719, appendage 0.0977; P_FM breakups that are appendage-only 0.10

@@ -1,0 +1,8 @@
+Seppala-Alava Gaussian, free fit: A = 2.125, C = 6.68
+Seppala-Alava Gaussian, C at our A = 2.131: 6.61 +- 0.26; ours C = 4.66; ratio of L_b (ours/theirs) = 0.705
+  L =   100: their Delta = 0.8863, ours (fit) = 0.8337, ratio 1.0631
+  L =   200: their Delta = 0.7871, ours (fit) = 0.7529, ratio 1.0454
+  L =   300: their Delta = 0.7538, ours (fit) = 0.7154, ratio 1.0537
+  L =   400: their Delta = 0.7165, ours (fit) = 0.6918, ratio 1.0356
+  L =   470: their Delta = 0.7071, ours (fit) = 0.6796, ratio 1.0404
+  L =   800: their Delta = 0.6670, ours (fit) = 0.6436, ratio 1.0363

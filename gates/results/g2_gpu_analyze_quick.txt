@@ -1,0 +1,46 @@
+G2-GPU on NVIDIA GeForce RTX 3050; torch 2.13.0+cu130; compile True; GS solver scipy; QUICK (plumbing only)
+(a) L = 128, cold start, 16 seeds: GPU vs Onsager (criterion |diff| < 4 SE + 2e-4 where the exact value applies at L = 128: m0 for T <= 2.0, u for T <= 2.0 and T >= 2.5) and vs CPU G2 (z, informational)
+  T=1.00  <|m|>=0.99928±0.00000 (m0 0.99928)  E=-1.99716±0.00001 (u -1.99716)  z vs CPU -0.2, +0.2
+  T=1.50  <|m|>=0.98651±0.00001 (m0 0.98650)  E=-1.95118±0.00004 (u -1.95112)  z vs CPU +1.5, -2.1
+  T=1.80  <|m|>=0.95690±0.00003 (m0 0.95686)  E=-1.85938±0.00007 (u -1.85930)  z vs CPU +1.5, -1.1
+  T=2.00  <|m|>=0.91125±0.00014 (m0 0.91132)  E=-1.74557±0.00017 (u -1.74556)  z vs CPU -0.5, -0.2
+  T=2.10  <|m|>=0.86915±0.00016 (m0 0.86875, n/a)  E=-1.66238±0.00019 (u -1.66208, n/a)  z vs CPU +2.5, -2.4
+  T=2.20  <|m|>=0.78432±0.00091 (m0 0.78476, n/a)  E=-1.54613±0.00044 (u -1.54649, n/a)  z vs CPU -1.3, +1.4
+  T=2.25  <|m|>=0.67058±0.00534 (m0 0.67185, n/a)  E=-1.46229±0.00119 (u -1.46310, n/a)  z vs CPU -1.8, +1.7
+  T=2.50  <|m|>=0.05119±0.00141 (m0 0.00000, n/a)  E=-1.10606±0.00036 (u -1.10608)  z vs CPU +1.0, -0.1
+  T=3.31  <|m|>=0.01721±0.00013 (m0 0.00000, n/a)  E=-0.71128±0.00013 (u -0.71125)  z vs CPU +1.6, +0.1
+  -> a: PASS 
+(b) Binder U4 crossings, 24 seeds per (L, T), hot start (criterion |T_x - T_c| < max(3 sigma_boot, 0.006))
+  L= 16: 2.22:0.6330  2.24:0.6264  2.26:0.6160  2.27:0.6104  2.28:0.6056  2.30:0.5921  2.32:0.5784
+  L= 32: 2.22:0.6458  2.24:0.6352  2.26:0.6212  2.27:0.6101  2.28:0.5968  2.30:0.5656  2.32:0.5270
+  L= 64: 2.22:0.6579  2.24:0.6501  2.26:0.6254  2.27:0.6073  2.28:0.5784  2.30:0.5047  2.32:0.4022
+  crossing 16/32: T = 2.2694 ± 0.0013 (T_c 2.2692; CPU G2 gave 2.271 and 2.268)
+  crossing 32/64: T = 2.2659 ± 0.0021 (T_c 2.2692; CPU G2 gave 2.271 and 2.268)
+  -> b: PASS 
+(c) ee_s(ee_g), convention A, L = 100, T = 3.31, 16 seeds vs CPU G2 (8 seeds); criterion |z| < 5 each, chi2/n < 3
+  ee_g=-0.3558: GPU -0.86542±0.00005  CPU -0.86549  z=+1.30
+  ee_g=-0.1625: GPU -0.68906±0.00008  CPU -0.68903  z=-0.21
+  ee_g=+0.0519: GPU +0.34502±0.00014  CPU +0.34509  z=-0.44
+  ee_g=+0.1386: GPU +0.64428±0.00011  CPU +0.64420  z=+0.67
+  ee_g=+0.2191: GPU +0.76528±0.00009  CPU +0.76527  z=+0.17
+  ee_g=+0.3447: GPU +0.85977±0.00007  CPU +0.85973  z=+0.49
+  ee_g=+0.6237: GPU +0.94987±0.00003  CPU +0.94986  z=+0.35
+  ee_g=+0.6320: GPU +0.95151±0.00002  CPU +0.95149  z=+0.80
+  ee_g=+0.0000: GPU -0.00031±0.00021  CPU +0.00009  z=-1.68
+  -> c: PASS (chi2/n = 0.69)
+(d) G3b protocol on the same 24 realisations, (100k, 200k] of 20000 sweeps: GPU - CPU per realisation (criterion |mean d| <= 4 SE or below the G3b materiality floor) and GPU hot vs cold (<= 1 of 24 disagreeing)
+  Delta=1.1 T=1.50: ham -0.0024±0.0022  hE +0.00039±0.00025  hq -0.0015±0.0024  cam +0.0020±0.0018  cE -0.00000±0.00027  cq -0.0005±0.0032  | GPU hot/cold disagreeing 0/24
+  Delta=1.1 T=1.75: ham -0.0012±0.0011  hE +0.00035±0.00016  hq -0.0006±0.0012  cam +0.0010±0.0014  cE -0.00026±0.00023  cq +0.0028±0.0016  | GPU hot/cold disagreeing 0/24
+  Delta=1.1 T=2.00: ham -0.0003±0.0005  hE +0.00026±0.00013  hq -0.0003±0.0005  cam +0.0011±0.0005  cE -0.00024±0.00018  cq +0.0005±0.0006  | GPU hot/cold disagreeing 0/24
+  Delta=1.3 T=1.50: ham -0.0008±0.0018  hE +0.00007±0.00012  hq -0.0007±0.0017  cam +0.0006±0.0010  cE -0.00012±0.00014  cq -0.0008±0.0013  | GPU hot/cold disagreeing 0/24
+  Delta=1.3 T=1.75: ham +0.0002±0.0006  hE -0.00013±0.00011  hq +0.0013±0.0005  cam +0.0005±0.0005  cE +0.00015±0.00011  cq -0.0005±0.0005  | GPU hot/cold disagreeing 0/24
+  Delta=1.3 T=2.00: ham -0.0005±0.0003  hE +0.00012±0.00016  hq -0.0003±0.0003  cam -0.0003±0.0003  cE -0.00006±0.00012  cq +0.0004±0.0004  | GPU hot/cold disagreeing 0/24
+  -> d: PASS 
+(e) dilution p = 0.8 + fields Delta = 0.5 (+ uniform H), L = 32, 16 realisations: GPU - CPU per realisation (criterion |mean d| <= 4 SE or below floor)
+  T=1.75, H=0.0: m +0.00577±0.00474  am +0.00193±0.00395  E +0.00111±0.00075
+  T=2.5, H=0.0: m +0.00061±0.00148  am +0.00027±0.00081  E +0.00021±0.00087
+  T=2.5, H=0.2: m -0.00041±0.00118  am -0.00041±0.00118  E -0.00088±0.00102
+  -> e: PASS 
+(f) throughput with measurements every 10 sweeps: L32_B4096 2.37, L64_B1152 2.42, L128_B288 -29.75 G updates/s
+
+G2-GPU PASSED in 82 s

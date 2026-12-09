@@ -1,0 +1,199 @@
+driver_version, name, memory.total [MiB]
+615.71.10, NVIDIA A100-SXM4-80GB, 81920 MiB
+node cngpu001; env /home/tomas.rojas_s/deepmd-kit/envs/rfim/bin/python
+device: NVIDIA A100-SXM4-80GB; torch 2.13.0+cu130
+1. J=1.0, L=16, B=12: 60 sweeps identical to the mc_square sweep with the same uniforms (55595 flips; vacancies stay 0)
+1. J=0.7, L=24, B=8: 60 sweeps identical to the mc_square sweep with the same uniforms (98028 flips; vacancies stay 0)
+1. J=1.0, L=32, B=6: 60 sweeps identical to the mc_square sweep with the same uniforms (69351 flips; vacancies stay 0)
+2. measure(): m, E and q equal mc_square / numpy on 10 diluted systems with fields (to 1e-12)
+3. run() block means equal a hand loop of sweep + measure; window((200, 400]) aligned
+4. float32 vs float64 dynamics, same uniforms: 0 of 1770720 site updates differ (0.0e+00)
+   torch.compile kernel vs eager (float32, same uniforms): 0 of 1770720 site updates differ
+all GPU kernel tests passed
+G2-GPU on NVIDIA A100-SXM4-80GB; torch 2.13.0+cu130; compile True; GS solver bk
+(a) L = 128, cold start, 16 seeds: GPU vs Onsager (criterion |diff| < 4 SE + 2e-4 where the exact value applies at L = 128: m0 for T <= 2.0, u for T <= 2.0 and T >= 2.5) and vs CPU G2 (z, informational)
+  T=1.00  <|m|>=0.99927±0.00000 (m0 0.99928)  E=-1.99715±0.00000 (u -1.99716)  z vs CPU -1.7, +1.5
+  T=1.50  <|m|>=0.98649±0.00000 (m0 0.98650)  E=-1.95110±0.00002 (u -1.95112)  z vs CPU +0.1, -0.3
+  T=1.80  <|m|>=0.95687±0.00001 (m0 0.95686)  E=-1.85936±0.00002 (u -1.85930)  z vs CPU +1.4, -1.3
+  T=2.00  <|m|>=0.91131±0.00003 (m0 0.91132)  E=-1.74550±0.00004 (u -1.74556)  z vs CPU -0.3, +0.5
+  T=2.10  <|m|>=0.86883±0.00008 (m0 0.86875, n/a)  E=-1.66215±0.00007 (u -1.66208, n/a)  z vs CPU +1.4, -2.5
+  T=2.20  <|m|>=0.78539±0.00048 (m0 0.78476, n/a)  E=-1.54681±0.00023 (u -1.54649, n/a)  z vs CPU -0.4, +0.1
+  T=2.25  <|m|>=0.67043±0.00545 (m0 0.67185, n/a)  E=-1.46320±0.00063 (u -1.46310, n/a)  z vs CPU -1.8, +1.6
+  T=2.50  <|m|>=0.04964±0.00042 (m0 0.00000, n/a)  E=-1.10615±0.00011 (u -1.10608)  z vs CPU +0.1, -1.1
+  T=3.31  <|m|>=0.01696±0.00004 (m0 0.00000, n/a)  E=-0.71124±0.00002 (u -0.71125)  z vs CPU -0.3, +0.6
+  -> a: PASS 
+(b) Binder U4 crossings, 24 seeds per (L, T), hot start (criterion |T_x - T_c| < max(3 sigma_boot, 0.006))
+  L= 16: 2.22:0.6329  2.24:0.6251  2.26:0.6162  2.27:0.6111  2.28:0.6053  2.30:0.5927  2.32:0.5777
+  L= 32: 2.22:0.6459  2.24:0.6358  2.26:0.6206  2.27:0.6107  2.28:0.5984  2.30:0.5670  2.32:0.5279
+  L= 64: 2.22:0.6579  2.24:0.6491  2.26:0.6271  2.27:0.6082  2.28:0.5829  2.30:0.5035  2.32:0.4057
+  crossing 16/32: T = 2.2691 ± 0.0007 (T_c 2.2692; CPU G2 gave 2.271 and 2.268)
+  crossing 32/64: T = 2.2676 ± 0.0006 (T_c 2.2692; CPU G2 gave 2.271 and 2.268)
+  -> b: PASS 
+(c) ee_s(ee_g), convention A, L = 100, T = 3.31, 16 seeds vs CPU G2 (8 seeds); criterion |z| < 5 each, chi2/n < 3
+  ee_g=-0.3558: GPU -0.86546±0.00001  CPU -0.86549  z=+1.39
+  ee_g=-0.1625: GPU -0.68914±0.00003  CPU -0.68903  z=-1.66
+  ee_g=+0.0519: GPU +0.34525±0.00006  CPU +0.34509  z=+1.66
+  ee_g=+0.1386: GPU +0.64424±0.00003  CPU +0.64420  z=+0.71
+  ee_g=+0.2191: GPU +0.76530±0.00002  CPU +0.76527  z=+0.98
+  ee_g=+0.3447: GPU +0.85975±0.00002  CPU +0.85973  z=+0.86
+  ee_g=+0.6237: GPU +0.94988±0.00001  CPU +0.94986  z=+1.42
+  ee_g=+0.6320: GPU +0.95149±0.00001  CPU +0.95149  z=-0.28
+  ee_g=+0.0000: GPU -0.00012±0.00008  CPU +0.00009  z=-1.57
+  -> c: PASS (chi2/n = 1.58)
+(d) G3b protocol on the same 24 realisations, (100000, 200000] of 200000 sweeps: GPU - CPU per realisation (criterion |mean d| <= 4 SE or below the G3b materiality floor) and GPU hot vs cold (<= 1 of 24 disagreeing)
+  Delta=1.1 T=1.50: ham +0.0008±0.0011  hE -0.00002±0.00009  hq +0.0006±0.0014  cam +0.0014±0.0017  cE -0.00021±0.00011  cq +0.0008±0.0020  | GPU hot/cold disagreeing 0/24
+  Delta=1.1 T=1.75: ham -0.0001±0.0005  hE -0.00009±0.00008  hq +0.0010±0.0005  cam +0.0002±0.0005  cE -0.00011±0.00008  cq +0.0006±0.0006  | GPU hot/cold disagreeing 0/24
+  Delta=1.1 T=2.00: ham +0.0002±0.0002  hE +0.00015±0.00009  hq +0.0000±0.0002  cam +0.0004±0.0002  cE -0.00013±0.00008  cq +0.0000±0.0002  | GPU hot/cold disagreeing 0/24
+  Delta=1.3 T=1.50: ham +0.0002±0.0003  hE -0.00014±0.00004  hq +0.0008±0.0004  cam -0.0000±0.0003  cE +0.00002±0.00007  cq -0.0006±0.0006  | GPU hot/cold disagreeing 0/24
+  Delta=1.3 T=1.75: ham +0.0003±0.0002  hE -0.00003±0.00006  hq +0.0001±0.0003  cam -0.0006±0.0002  cE -0.00000±0.00005  cq -0.0001±0.0002  | GPU hot/cold disagreeing 0/24
+  Delta=1.3 T=2.00: ham +0.0002±0.0001  hE -0.00004±0.00006  hq +0.0002±0.0002  cam +0.0000±0.0001  cE -0.00017±0.00005  cq +0.0002±0.0001  | GPU hot/cold disagreeing 0/24
+  -> d: PASS 
+(e) dilution p = 0.8 + fields Delta = 0.5 (+ uniform H), L = 32, 16 realisations: GPU - CPU per realisation (criterion |mean d| <= 4 SE or below floor)
+  T=1.75, H=0.0: m -0.00376±0.00292  am -0.00163±0.00178  E -0.00010±0.00048
+  T=2.5, H=0.0: m +0.00011±0.00079  am -0.00090±0.00051  E +0.00007±0.00048
+  T=2.5, H=0.2: m -0.00042±0.00047  am -0.00042±0.00047  E +0.00040±0.00036
+  -> e: PASS 
+(f) throughput with measurements every 10 sweeps: L32_B4096 15.32, L64_B1152 15.46, L128_B288 15.53 G updates/s
+
+G2-GPU PASSED in 373 s
+2026-12-07 14:31:48 static: 10472 realisation-sizes to do, 82.21 T spin updates; sets ['amp', 'ees', 'main', 'tc_coarse', 'tc_fine', 'weak']
+2026-12-07 14:32:48 batch prio 1 L=32 sweeps=100000: 384 realisations (main_gauss_p1.0_D1.1 k=0..main_gauss_p1.0_D1.3 k=183), 8184 systems; prep 0 s, run 57 s, 14.80 G updates/s
+2026-12-07 14:33:16 batch prio 1 L=32 sweeps=100000: 16 realisations (main_gauss_p1.0_D1.3 k=184..main_gauss_p1.0_D1.3 k=199), 336 systems; prep 0 s, run 28 s, 1.25 G updates/s
+2026-12-07 14:34:10 batch prio 1 L=64 sweeps=100000: 94 realisations (main_gauss_p1.0_D1.1 k=0..main_gauss_p1.0_D1.1 k=93), 2034 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:35:03 batch prio 1 L=64 sweeps=100000: 97 realisations (main_gauss_p1.0_D1.1 k=94..main_gauss_p1.0_D1.1 k=190), 2037 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:35:57 batch prio 1 L=64 sweeps=100000: 94 realisations (main_gauss_p1.0_D1.1 k=191..main_gauss_p1.0_D1.3 k=84), 2034 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:36:51 batch prio 1 L=64 sweeps=100000: 97 realisations (main_gauss_p1.0_D1.3 k=85..main_gauss_p1.0_D1.3 k=181), 2037 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 14:37:18 batch prio 1 L=64 sweeps=100000: 18 realisations (main_gauss_p1.0_D1.3 k=182..main_gauss_p1.0_D1.3 k=199), 378 systems; prep 0 s, run 28 s, 5.61 G updates/s
+2026-12-07 14:38:12 batch prio 1 L=128 sweeps=100000: 21 realisations (main_gauss_p1.0_D1.1 k=0..main_gauss_p1.0_D1.1 k=20), 501 systems; prep 0 s, run 53 s, 15.61 G updates/s
+2026-12-07 14:39:05 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=21..main_gauss_p1.0_D1.1 k=44), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:39:58 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=45..main_gauss_p1.0_D1.1 k=68), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:40:51 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=69..main_gauss_p1.0_D1.1 k=92), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:41:45 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=93..main_gauss_p1.0_D1.1 k=116), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:42:38 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=117..main_gauss_p1.0_D1.1 k=140), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:43:31 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=141..main_gauss_p1.0_D1.1 k=164), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:44:24 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.1 k=165..main_gauss_p1.0_D1.1 k=188), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:45:17 batch prio 1 L=128 sweeps=100000: 22 realisations (main_gauss_p1.0_D1.1 k=189..main_gauss_p1.0_D1.3 k=10), 495 systems; prep 0 s, run 52 s, 15.58 G updates/s
+2026-12-07 14:46:11 batch prio 1 L=128 sweeps=100000: 23 realisations (main_gauss_p1.0_D1.3 k=11..main_gauss_p1.0_D1.3 k=33), 510 systems; prep 0 s, run 53 s, 15.65 G updates/s
+2026-12-07 14:47:04 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.3 k=34..main_gauss_p1.0_D1.3 k=57), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:47:57 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.3 k=58..main_gauss_p1.0_D1.3 k=81), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:48:50 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.3 k=82..main_gauss_p1.0_D1.3 k=105), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:49:43 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.3 k=106..main_gauss_p1.0_D1.3 k=129), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:50:37 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.3 k=130..main_gauss_p1.0_D1.3 k=153), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:51:30 batch prio 1 L=128 sweeps=100000: 24 realisations (main_gauss_p1.0_D1.3 k=154..main_gauss_p1.0_D1.3 k=177), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:52:19 batch prio 1 L=128 sweeps=100000: 22 realisations (main_gauss_p1.0_D1.3 k=178..main_gauss_p1.0_D1.3 k=199), 462 systems; prep 0 s, run 49 s, 15.56 G updates/s
+2026-12-07 14:52:29 batch prio 2 L=16 sweeps=40000: 224 realisations (tcc_p0.7 k=0..tcc_p1.0 k=31), 4256 systems; prep 0 s, run 10 s, 4.23 G updates/s
+2026-12-07 14:52:41 batch prio 2 L=32 sweeps=40000: 224 realisations (tcc_p0.7 k=0..tcc_p1.0 k=31), 4256 systems; prep 0 s, run 11 s, 15.36 G updates/s
+2026-12-07 14:53:01 batch prio 2 L=64 sweeps=40000: 107 realisations (tcc_p0.7 k=0..tcc_p0.85 k=10), 2033 systems; prep 0 s, run 21 s, 16.10 G updates/s
+2026-12-07 14:53:22 batch prio 2 L=64 sweeps=40000: 107 realisations (tcc_p0.85 k=11..tcc_p1.0 k=21), 2033 systems; prep 0 s, run 21 s, 16.10 G updates/s
+2026-12-07 14:53:33 batch prio 2 L=64 sweeps=40000: 10 realisations (tcc_p1.0 k=22..tcc_p1.0 k=31), 190 systems; prep 0 s, run 10 s, 3.00 G updates/s
+2026-12-07 14:54:27 batch prio 2 L=32 sweeps=100000: 384 realisations (main_lines_l20_p1.0_D1.1 k=0..main_lines_l20_p1.0_D1.3 k=183), 8184 systems; prep 0 s, run 54 s, 15.60 G updates/s
+2026-12-07 14:54:53 batch prio 2 L=32 sweeps=100000: 16 realisations (main_lines_l20_p1.0_D1.3 k=184..main_lines_l20_p1.0_D1.3 k=199), 336 systems; prep 0 s, run 26 s, 1.32 G updates/s
+2026-12-07 14:55:46 batch prio 2 L=64 sweeps=100000: 94 realisations (main_lines_l20_p1.0_D1.1 k=0..main_lines_l20_p1.0_D1.1 k=93), 2034 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:56:40 batch prio 2 L=64 sweeps=100000: 97 realisations (main_lines_l20_p1.0_D1.1 k=94..main_lines_l20_p1.0_D1.1 k=190), 2037 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 14:58:36 batch prio 2 L=64 sweeps=100000: 94 realisations (main_lines_l20_p1.0_D1.1 k=191..main_lines_l20_p1.0_D1.3 k=84), 2034 systems; prep 0 s, run 115 s, 7.23 G updates/s
+2026-12-07 15:00:36 batch prio 2 L=64 sweeps=100000: 97 realisations (main_lines_l20_p1.0_D1.3 k=85..main_lines_l20_p1.0_D1.3 k=181), 2037 systems; prep 0 s, run 120 s, 6.93 G updates/s
+2026-12-07 15:01:06 batch prio 2 L=64 sweeps=100000: 18 realisations (main_lines_l20_p1.0_D1.3 k=182..main_lines_l20_p1.0_D1.3 k=199), 378 systems; prep 0 s, run 30 s, 5.14 G updates/s
+2026-12-07 15:03:05 batch prio 2 L=128 sweeps=100000: 21 realisations (main_lines_l20_p1.0_D1.1 k=0..main_lines_l20_p1.0_D1.1 k=20), 501 systems; prep 0 s, run 119 s, 6.90 G updates/s
+2026-12-07 15:05:06 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=21..main_lines_l20_p1.0_D1.1 k=44), 504 systems; prep 0 s, run 120 s, 6.89 G updates/s
+2026-12-07 15:07:06 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=45..main_lines_l20_p1.0_D1.1 k=68), 504 systems; prep 0 s, run 120 s, 6.90 G updates/s
+2026-12-07 15:09:06 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=69..main_lines_l20_p1.0_D1.1 k=92), 504 systems; prep 0 s, run 120 s, 6.89 G updates/s
+2026-12-07 15:11:05 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=93..main_lines_l20_p1.0_D1.1 k=116), 504 systems; prep 0 s, run 119 s, 6.91 G updates/s
+2026-12-07 15:13:05 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=117..main_lines_l20_p1.0_D1.1 k=140), 504 systems; prep 0 s, run 119 s, 6.95 G updates/s
+2026-12-07 15:14:12 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=141..main_lines_l20_p1.0_D1.1 k=164), 504 systems; prep 0 s, run 67 s, 12.34 G updates/s
+2026-12-07 15:15:05 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.1 k=165..main_lines_l20_p1.0_D1.1 k=188), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:15:57 batch prio 2 L=128 sweeps=100000: 22 realisations (main_lines_l20_p1.0_D1.1 k=189..main_lines_l20_p1.0_D1.3 k=10), 495 systems; prep 0 s, run 52 s, 15.58 G updates/s
+2026-12-07 15:16:51 batch prio 2 L=128 sweeps=100000: 23 realisations (main_lines_l20_p1.0_D1.3 k=11..main_lines_l20_p1.0_D1.3 k=33), 510 systems; prep 0 s, run 53 s, 15.65 G updates/s
+2026-12-07 15:17:44 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.3 k=34..main_lines_l20_p1.0_D1.3 k=57), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:18:37 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.3 k=58..main_lines_l20_p1.0_D1.3 k=81), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:19:30 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.3 k=82..main_lines_l20_p1.0_D1.3 k=105), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:20:23 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.3 k=106..main_lines_l20_p1.0_D1.3 k=129), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:21:17 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.3 k=130..main_lines_l20_p1.0_D1.3 k=153), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:22:10 batch prio 2 L=128 sweeps=100000: 24 realisations (main_lines_l20_p1.0_D1.3 k=154..main_lines_l20_p1.0_D1.3 k=177), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:22:59 batch prio 2 L=128 sweeps=100000: 22 realisations (main_lines_l20_p1.0_D1.3 k=178..main_lines_l20_p1.0_D1.3 k=199), 462 systems; prep 0 s, run 49 s, 15.56 G updates/s
+2026-12-07 15:23:53 batch prio 3 L=32 sweeps=100000: 384 realisations (main_gauss_p0.8_D1.1 k=0..main_gauss_p0.8_D1.3 k=183), 8184 systems; prep 0 s, run 54 s, 15.60 G updates/s
+2026-12-07 15:24:47 batch prio 3 L=32 sweeps=100000: 384 realisations (main_gauss_p0.8_D1.3 k=184..main_lines_l20_p0.8_D1.3 k=167), 8184 systems; prep 0 s, run 54 s, 15.60 G updates/s
+2026-12-07 15:25:13 batch prio 3 L=32 sweeps=100000: 32 realisations (main_lines_l20_p0.8_D1.3 k=168..main_lines_l20_p0.8_D1.3 k=199), 672 systems; prep 0 s, run 26 s, 2.62 G updates/s
+2026-12-07 15:26:07 batch prio 3 L=64 sweeps=100000: 94 realisations (main_gauss_p0.8_D1.1 k=0..main_gauss_p0.8_D1.1 k=93), 2034 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:27:00 batch prio 3 L=64 sweeps=100000: 97 realisations (main_gauss_p0.8_D1.1 k=94..main_gauss_p0.8_D1.1 k=190), 2037 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 15:27:54 batch prio 3 L=64 sweeps=100000: 94 realisations (main_gauss_p0.8_D1.1 k=191..main_gauss_p0.8_D1.3 k=84), 2034 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:28:47 batch prio 3 L=64 sweeps=100000: 97 realisations (main_gauss_p0.8_D1.3 k=85..main_gauss_p0.8_D1.3 k=181), 2037 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 15:29:41 batch prio 3 L=64 sweeps=100000: 94 realisations (main_gauss_p0.8_D1.3 k=182..main_lines_l20_p0.8_D1.1 k=75), 2034 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 15:30:35 batch prio 3 L=64 sweeps=100000: 97 realisations (main_lines_l20_p0.8_D1.1 k=76..main_lines_l20_p0.8_D1.1 k=172), 2037 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 15:31:28 batch prio 3 L=64 sweeps=100000: 94 realisations (main_lines_l20_p0.8_D1.1 k=173..main_lines_l20_p0.8_D1.3 k=66), 2034 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 15:32:22 batch prio 3 L=64 sweeps=100000: 97 realisations (main_lines_l20_p0.8_D1.3 k=67..main_lines_l20_p0.8_D1.3 k=163), 2037 systems; prep 0 s, run 53 s, 15.63 G updates/s
+2026-12-07 15:32:48 batch prio 3 L=64 sweeps=100000: 36 realisations (main_lines_l20_p0.8_D1.3 k=164..main_lines_l20_p0.8_D1.3 k=199), 756 systems; prep 0 s, run 26 s, 11.70 G updates/s
+2026-12-07 15:33:41 batch prio 3 L=128 sweeps=100000: 21 realisations (main_gauss_p0.8_D1.1 k=0..main_gauss_p0.8_D1.1 k=20), 501 systems; prep 0 s, run 53 s, 15.61 G updates/s
+2026-12-07 15:34:34 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=21..main_gauss_p0.8_D1.1 k=44), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:35:27 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=45..main_gauss_p0.8_D1.1 k=68), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:36:20 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=69..main_gauss_p0.8_D1.1 k=92), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:37:13 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=93..main_gauss_p0.8_D1.1 k=116), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:38:06 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=117..main_gauss_p0.8_D1.1 k=140), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:39:00 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=141..main_gauss_p0.8_D1.1 k=164), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:39:53 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.1 k=165..main_gauss_p0.8_D1.1 k=188), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:40:45 batch prio 3 L=128 sweeps=100000: 22 realisations (main_gauss_p0.8_D1.1 k=189..main_gauss_p0.8_D1.3 k=10), 495 systems; prep 0 s, run 52 s, 15.58 G updates/s
+2026-12-07 15:41:39 batch prio 3 L=128 sweeps=100000: 23 realisations (main_gauss_p0.8_D1.3 k=11..main_gauss_p0.8_D1.3 k=33), 510 systems; prep 0 s, run 53 s, 15.65 G updates/s
+2026-12-07 15:42:32 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=34..main_gauss_p0.8_D1.3 k=57), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:43:25 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=58..main_gauss_p0.8_D1.3 k=81), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:44:18 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=82..main_gauss_p0.8_D1.3 k=105), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:45:11 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=106..main_gauss_p0.8_D1.3 k=129), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:46:04 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=130..main_gauss_p0.8_D1.3 k=153), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:46:57 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=154..main_gauss_p0.8_D1.3 k=177), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:47:50 batch prio 3 L=128 sweeps=100000: 24 realisations (main_gauss_p0.8_D1.3 k=178..main_lines_l20_p0.8_D1.1 k=1), 510 systems; prep 0 s, run 53 s, 15.65 G updates/s
+2026-12-07 15:48:43 batch prio 3 L=128 sweeps=100000: 21 realisations (main_lines_l20_p0.8_D1.1 k=2..main_lines_l20_p0.8_D1.1 k=22), 495 systems; prep 0 s, run 52 s, 15.58 G updates/s
+2026-12-07 15:49:36 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=23..main_lines_l20_p0.8_D1.1 k=46), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:50:29 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=47..main_lines_l20_p0.8_D1.1 k=70), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:51:22 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=71..main_lines_l20_p0.8_D1.1 k=94), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:52:15 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=95..main_lines_l20_p0.8_D1.1 k=118), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:53:08 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=119..main_lines_l20_p0.8_D1.1 k=142), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:54:01 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=143..main_lines_l20_p0.8_D1.1 k=166), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:54:54 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.1 k=167..main_lines_l20_p0.8_D1.1 k=190), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:55:47 batch prio 3 L=128 sweeps=100000: 22 realisations (main_lines_l20_p0.8_D1.1 k=191..main_lines_l20_p0.8_D1.3 k=12), 501 systems; prep 0 s, run 53 s, 15.61 G updates/s
+2026-12-07 15:56:40 batch prio 3 L=128 sweeps=100000: 23 realisations (main_lines_l20_p0.8_D1.3 k=13..main_lines_l20_p0.8_D1.3 k=35), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:57:33 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.3 k=36..main_lines_l20_p0.8_D1.3 k=59), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:58:26 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.3 k=60..main_lines_l20_p0.8_D1.3 k=83), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 15:59:19 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.3 k=84..main_lines_l20_p0.8_D1.3 k=107), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 16:00:12 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.3 k=108..main_lines_l20_p0.8_D1.3 k=131), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 16:01:05 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.3 k=132..main_lines_l20_p0.8_D1.3 k=155), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 16:01:58 batch prio 3 L=128 sweeps=100000: 24 realisations (main_lines_l20_p0.8_D1.3 k=156..main_lines_l20_p0.8_D1.3 k=179), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 16:02:42 batch prio 3 L=128 sweeps=100000: 20 realisations (main_lines_l20_p0.8_D1.3 k=180..main_lines_l20_p0.8_D1.3 k=199), 420 systems; prep 0 s, run 44 s, 15.54 G updates/s
+2026-12-07 16:02:53 batch prio 4 L=128 sweeps=20000: 64 realisations (ees_gauss_p0.8_D0.0 k=0..ees_gauss_p0.8_D1.3 k=3), 512 systems; prep 0 s, run 10 s, 16.07 G updates/s
+2026-12-07 16:03:03 batch prio 4 L=128 sweeps=20000: 64 realisations (ees_gauss_p0.8_D1.3 k=4..ees_gauss_p1.0_D1.1 k=7), 512 systems; prep 0 s, run 10 s, 16.09 G updates/s
+2026-12-07 16:03:09 batch prio 4 L=128 sweeps=20000: 32 realisations (ees_gauss_p1.0_D1.1 k=8..ees_gauss_p1.0_D1.3 k=19), 256 systems; prep 0 s, run 5 s, 15.41 G updates/s
+2026-12-07 16:03:25 batch prio 4 L=64 sweeps=30000: 682 realisations (amp_gauss_p0.7_D0.0 k=0..amp_gauss_p0.8_D1.1 k=31), 2046 systems; prep 0 s, run 16 s, 16.08 G updates/s
+2026-12-07 16:03:41 batch prio 4 L=64 sweeps=30000: 682 realisations (amp_gauss_p0.8_D1.1 k=32..amp_gauss_p1.0_D0.75 k=13), 2046 systems; prep 0 s, run 16 s, 16.09 G updates/s
+2026-12-07 16:03:57 batch prio 4 L=64 sweeps=30000: 682 realisations (amp_gauss_p1.0_D0.75 k=14..amp_lines_l20_p1.0_D0.5 k=45), 2046 systems; prep 0 s, run 16 s, 16.09 G updates/s
+2026-12-07 16:04:05 batch prio 4 L=64 sweeps=30000: 254 realisations (amp_lines_l20_p1.0_D0.5 k=46..amp_lines_l20_p1.0_D1.5 k=49), 762 systems; prep 0 s, run 8 s, 11.93 G updates/s
+2026-12-07 16:04:21 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.7_D0.0 k=0..amp_gauss_p0.7_D0.75 k=19), 510 systems; prep 0 s, run 16 s, 16.09 G updates/s
+2026-12-07 16:04:37 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.7_D0.75 k=20..amp_gauss_p0.7_D1.3 k=39), 510 systems; prep 0 s, run 16 s, 16.09 G updates/s
+2026-12-07 16:04:52 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.7_D1.3 k=40..amp_gauss_p0.8_D0.5 k=9), 510 systems; prep 0 s, run 16 s, 16.09 G updates/s
+2026-12-07 16:05:08 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.8_D0.5 k=10..amp_gauss_p0.8_D1.1 k=29), 510 systems; prep 0 s, run 16 s, 16.10 G updates/s
+2026-12-07 16:05:24 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.8_D1.1 k=30..amp_gauss_p0.9_D0.0 k=49), 510 systems; prep 0 s, run 16 s, 16.10 G updates/s
+2026-12-07 16:05:40 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.9_D0.25 k=0..amp_gauss_p0.9_D1.0 k=19), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:05:55 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.9_D1.0 k=20..amp_gauss_p0.9_D1.5 k=39), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:06:11 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p0.9_D1.5 k=40..amp_gauss_p1.0_D0.75 k=9), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:06:27 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p1.0_D0.75 k=10..amp_gauss_p1.0_D1.3 k=29), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:06:43 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_gauss_p1.0_D1.3 k=30..amp_lines_l20_p0.8_D0.5 k=49), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:06:59 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_lines_l20_p0.8_D0.75 k=0..amp_lines_l20_p0.8_D1.3 k=19), 510 systems; prep 0 s, run 16 s, 16.10 G updates/s
+2026-12-07 16:07:15 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_lines_l20_p0.8_D1.3 k=20..amp_lines_l20_p1.0_D0.5 k=39), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:07:30 batch prio 4 L=128 sweeps=30000: 170 realisations (amp_lines_l20_p1.0_D0.5 k=40..amp_lines_l20_p1.0_D1.3 k=9), 510 systems; prep 0 s, run 16 s, 16.11 G updates/s
+2026-12-07 16:07:39 batch prio 4 L=128 sweeps=30000: 90 realisations (amp_lines_l20_p1.0_D1.3 k=10..amp_lines_l20_p1.0_D1.5 k=49), 270 systems; prep 0 s, run 9 s, 15.45 G updates/s
+2026-12-07 16:08:06 batch prio 4 L=32 sweeps=100000: 80 realisations (weak_gauss_D0.5 k=0..weak_lines_l20_D0.75 k=19), 1560 systems; prep 0 s, run 26 s, 6.08 G updates/s
+2026-12-07 16:08:47 batch prio 4 L=64 sweeps=100000: 80 realisations (weak_gauss_D0.5 k=0..weak_lines_l20_D0.75 k=19), 1560 systems; prep 0 s, run 42 s, 15.35 G updates/s
+2026-12-07 16:09:40 batch prio 4 L=128 sweeps=100000: 25 realisations (weak_gauss_D0.5 k=0..weak_gauss_D0.75 k=4), 495 systems; prep 0 s, run 52 s, 15.58 G updates/s
+2026-12-07 16:10:33 batch prio 4 L=128 sweeps=100000: 26 realisations (weak_gauss_D0.75 k=5..weak_lines_l20_D0.5 k=10), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 16:11:26 batch prio 4 L=128 sweeps=100000: 26 realisations (weak_lines_l20_D0.5 k=11..weak_lines_l20_D0.75 k=16), 504 systems; prep 0 s, run 53 s, 15.62 G updates/s
+2026-12-07 16:11:53 batch prio 4 L=128 sweeps=100000: 3 realisations (weak_lines_l20_D0.75 k=17..weak_lines_l20_D0.75 k=19), 57 systems; prep 0 s, run 26 s, 3.56 G updates/s
+2026-12-07 16:11:53 tc_fine tcf_p1.0: coarse crossing 2.2109, grid 2.1109..2.3109
+2026-12-07 16:11:53 tc_fine tcf_p0.95: coarse crossing 2.0387, grid 1.9387..2.1387
+2026-12-07 16:11:53 tc_fine tcf_p0.9: coarse crossing 1.8412, grid 1.7412..1.9412
+2026-12-07 16:11:53 tc_fine tcf_p0.85: coarse crossing 1.7022, grid 1.6022..1.8022
+2026-12-07 16:11:53 tc_fine tcf_p0.8: coarse crossing 1.4336, grid 1.3336..1.5336
+2026-12-07 16:11:53 tc_fine tcf_p0.75: coarse crossing 1.2168, grid 1.1168..1.3168
+2026-12-07 16:11:53 fine: 2700 realisation-sizes to do, 7.67 T spin updates; sets ['amp', 'ees', 'main', 'tc_coarse', 'tc_fine', 'weak']
+2026-12-07 16:12:20 batch prio 5 L=16 sweeps=100000: 900 realisations (tcf_p0.75 k=0..tcf_p1.0 k=149), 8100 systems; prep 0 s, run 26 s, 8.00 G updates/s
+2026-12-07 16:13:12 batch prio 5 L=32 sweeps=100000: 900 realisations (tcf_p0.75 k=0..tcf_p1.0 k=149), 8100 systems; prep 0 s, run 52 s, 16.10 G updates/s
+2026-12-07 16:14:55 batch prio 5 L=64 sweeps=200000: 227 realisations (tcf_p0.75 k=0..tcf_p0.8 k=76), 2043 systems; prep 0 s, run 104 s, 16.16 G updates/s
+2026-12-07 16:16:39 batch prio 5 L=64 sweeps=200000: 227 realisations (tcf_p0.8 k=77..tcf_p0.9 k=3), 2043 systems; prep 0 s, run 104 s, 16.16 G updates/s
+2026-12-07 16:18:23 batch prio 5 L=64 sweeps=200000: 227 realisations (tcf_p0.9 k=4..tcf_p0.95 k=80), 2043 systems; prep 0 s, run 104 s, 16.16 G updates/s
+2026-12-07 16:20:03 batch prio 5 L=64 sweeps=200000: 219 realisations (tcf_p0.95 k=81..tcf_p1.0 k=149), 1971 systems; prep 0 s, run 100 s, 16.09 G updates/s
+2026-12-07 16:20:03 finished in 1.80 h

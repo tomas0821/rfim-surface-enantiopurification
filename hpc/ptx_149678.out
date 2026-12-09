@@ -1,0 +1,157 @@
+node cngpu001; env /home/tomas.rojas_s/deepmd-kit/envs/rfim/bin/python
+driver_version, name, memory.total [MiB]
+615.71.10, NVIDIA A100-SXM4-80GB, 81920 MiB
+1. bookkeeping: invariants hold after 200 exchanges (5/5 realisations permuted); equal temperatures accept every exchange: True
+2. gauss     ex_every 10: max |z| 1.82, chi2/n 0.64; acceptance 0.99 0.98 0.93 0.86 0.72 0.60 0.63; round trips per chain 164.3
+2. gauss     ex_every  1: max |z| 2.71, chi2/n 1.21; acceptance 0.99 0.98 0.93 0.86 0.72 0.60 0.63; round trips per chain 1345.8
+2. vacancies ex_every 10: max |z| 2.24, chi2/n 1.06; acceptance 0.97 0.94 0.86 0.82 0.72 0.68 0.72; round trips per chain 180.8
+2. vacancies ex_every  1: max |z| 2.47, chi2/n 1.30; acceptance 0.97 0.94 0.86 0.82 0.72 0.68 0.72; round trips per chain 1676.1
+2. line      ex_every 10: max |z| 2.01, chi2/n 0.79; acceptance 0.99 0.98 0.93 0.86 0.71 0.60 0.63; round trips per chain 161.3
+2. line      ex_every  1: max |z| 1.83, chi2/n 0.53; acceptance 0.99 0.98 0.93 0.86 0.72 0.60 0.63; round trips per chain 1301.5
+   all 240 comparisons: max |z| 2.71, chi2/n 0.92 -> PASS
+3. negative control 'gather': max |z| 361.6, chi2/n 24958.6 -> caught
+3. negative control 'sign': max |z| 1942.5, chi2/n 285012.9 -> caught
+all PT tests passed (65 s, cuda)
+L =  32: beta F (TI) - beta F (exact): T2.4: -0.0007  T2.6: +0.0001  T3.0: +0.0000  T1.5: +0.0001  T1.8: +0.0001  T2.0: +0.0001
+L =  64: beta F (TI) - beta F (exact): T2.4: -0.0025  T2.6: +0.0002  T3.0: +0.0000  T1.5: +0.0003  T1.8: +0.0003  T2.0: +0.0003
+L = 128: beta F (TI) - beta F (exact): T2.4: -0.0046  T2.6: +0.0005  T3.0: +0.0001  T1.5: +0.0013  T1.8: +0.0013  T2.0: +0.0014
+2026-12-08 07:03:09 TI: 800 (config, L, k, branch) rows to do, 25.23 T spin updates
+2026-12-08 07:03:37 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=0..9), 100 T, 11.71 G/s incl. ground states, 28 s
+2026-12-08 07:03:58 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=10..19), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:04:18 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=20..29), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:04:38 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=30..39), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:04:59 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=40..49), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:05:19 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=50..59), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:05:40 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=60..69), 100 T, 16.02 G/s incl. ground states, 20 s
+2026-12-08 07:06:00 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=70..79), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:06:21 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=80..89), 100 T, 16.02 G/s incl. ground states, 20 s
+2026-12-08 07:06:41 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=90..99), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:07:02 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=100..109), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:07:22 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=110..119), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:07:42 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=120..129), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:08:03 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=130..139), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:08:23 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=140..149), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:08:44 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=150..159), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:09:04 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=160..169), 100 T, 16.06 G/s incl. ground states, 20 s
+2026-12-08 07:09:25 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=170..179), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:09:45 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=180..189), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:10:05 main_lines_l20_p1.0_D1.1 L=128 ord: 10 realisations (k=190..199), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:10:56 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=0..26), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:11:47 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=27..53), 37 T, 16.05 G/s incl. ground states, 51 s
+2026-12-08 07:12:38 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=54..80), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:13:29 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=81..107), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:14:20 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=108..134), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:15:11 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=135..161), 37 T, 16.05 G/s incl. ground states, 51 s
+2026-12-08 07:16:02 main_lines_l20_p1.0_D1.1 L=128 high: 27 realisations (k=162..188), 37 T, 16.05 G/s incl. ground states, 51 s
+2026-12-08 07:16:24 main_lines_l20_p1.0_D1.1 L=128 high: 11 realisations (k=189..199), 37 T, 15.38 G/s incl. ground states, 22 s
+2026-12-08 07:16:45 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=0..9), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:17:05 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=10..19), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:17:25 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=20..29), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:17:46 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=30..39), 100 T, 16.02 G/s incl. ground states, 20 s
+2026-12-08 07:18:06 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=40..49), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:18:27 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=50..59), 100 T, 16.02 G/s incl. ground states, 20 s
+2026-12-08 07:18:47 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=60..69), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:19:08 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=70..79), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:19:28 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=80..89), 100 T, 16.02 G/s incl. ground states, 20 s
+2026-12-08 07:19:49 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=90..99), 100 T, 16.01 G/s incl. ground states, 20 s
+2026-12-08 07:20:09 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=100..109), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:20:29 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=110..119), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:20:50 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=120..129), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:21:10 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=130..139), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:21:31 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=140..149), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:21:51 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=150..159), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:22:12 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=160..169), 100 T, 16.06 G/s incl. ground states, 20 s
+2026-12-08 07:22:32 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=170..179), 100 T, 16.03 G/s incl. ground states, 20 s
+2026-12-08 07:22:52 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=180..189), 100 T, 16.05 G/s incl. ground states, 20 s
+2026-12-08 07:23:13 main_lines_l20_p1.0_D1.3 L=128 ord: 10 realisations (k=190..199), 100 T, 16.04 G/s incl. ground states, 20 s
+2026-12-08 07:24:04 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=0..26), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:24:55 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=27..53), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:25:46 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=54..80), 37 T, 16.04 G/s incl. ground states, 51 s
+2026-12-08 07:26:37 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=81..107), 37 T, 16.03 G/s incl. ground states, 51 s
+2026-12-08 07:27:28 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=108..134), 37 T, 16.03 G/s incl. ground states, 51 s
+2026-12-08 07:28:19 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=135..161), 37 T, 16.03 G/s incl. ground states, 51 s
+2026-12-08 07:29:10 main_lines_l20_p1.0_D1.3 L=128 high: 27 realisations (k=162..188), 37 T, 16.05 G/s incl. ground states, 51 s
+2026-12-08 07:29:32 main_lines_l20_p1.0_D1.3 L=128 high: 11 realisations (k=189..199), 37 T, 15.40 G/s incl. ground states, 22 s
+2026-12-08 07:29:32 finished in 0.44 h
+2026-12-08 07:29:36 PT: 500 (config, L, k, start) rows to do, 78.64 T spin updates; ladders /scratch/global/tomas.rojas_s/rfim/stage2/pt_ladders_x128.json, exchange every 1 sweeps
+2026-12-08 07:33:44 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=0h..4c), M=97, prep 0 s, run 248 s, 6.41 G/s; acceptance min 0.58 median 0.65; round trips/row median 0.0
+2026-12-08 07:37:49 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=5h..9c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.58 median 0.65; round trips/row median 0.0
+2026-12-08 07:41:55 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=10h..14c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.58 median 0.66; round trips/row median 6.0
+2026-12-08 07:46:00 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=15h..19c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.56 median 0.65; round trips/row median 0.0
+2026-12-08 07:50:06 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=20h..24c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.0
+2026-12-08 07:54:11 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=25h..29c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.55 median 0.65; round trips/row median 0.0
+2026-12-08 07:58:16 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=30h..34c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.56 median 0.65; round trips/row median 0.5
+2026-12-08 08:02:22 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=35h..39c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.56 median 0.65; round trips/row median 0.0
+2026-12-08 08:06:27 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=40h..44c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.0
+2026-12-08 08:10:32 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=45h..49c), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.56 median 0.65; round trips/row median 0.0
+2026-12-08 08:14:38 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=50h..59h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.43 median 0.64; round trips/row median 2.0
+2026-12-08 08:18:43 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=60h..69h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.46 median 0.64; round trips/row median 1.0
+2026-12-08 08:22:49 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=70h..79h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.57 median 0.64; round trips/row median 2.5
+2026-12-08 08:26:54 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=80h..89h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.56 median 0.64; round trips/row median 3.5
+2026-12-08 08:31:00 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=90h..99h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.40 median 0.64; round trips/row median 9.5
+2026-12-08 08:35:05 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=100h..109h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.55 median 0.64; round trips/row median 2.0
+2026-12-08 08:39:11 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=110h..119h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.47 median 0.64; round trips/row median 5.0
+2026-12-08 08:43:16 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=120h..129h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.40 median 0.64; round trips/row median 4.5
+2026-12-08 08:47:22 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=130h..139h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.57 median 0.64; round trips/row median 2.0
+2026-12-08 08:51:27 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=140h..149h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.55 median 0.64; round trips/row median 5.0
+2026-12-08 08:55:33 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=150h..159h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.56 median 0.65; round trips/row median 4.5
+2026-12-08 08:59:39 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=160h..169h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.55 median 0.64; round trips/row median 1.0
+2026-12-08 09:03:44 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=170h..179h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.58 median 0.64; round trips/row median 1.0
+2026-12-08 09:07:50 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=180h..189h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.53 median 0.64; round trips/row median 2.5
+2026-12-08 09:11:55 main_lines_l20_p1.0_D1.1 L=128: 10 rows (k=190h..199h), M=97, prep 0 s, run 245 s, 6.48 G/s; acceptance min 0.48 median 0.64; round trips/row median 5.0
+2026-12-08 09:15:56 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=0h..4c), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.58 median 0.64; round trips/row median 0.0
+2026-12-08 09:19:57 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=5h..9c), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.5
+2026-12-08 09:23:58 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=10h..14c), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.57 median 0.65; round trips/row median 5.0
+2026-12-08 09:27:59 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=15h..19c), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.5
+2026-12-08 09:32:00 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=20h..24c), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.0
+2026-12-08 09:36:01 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=25h..29c), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.0
+2026-12-08 09:40:01 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=30h..34c), M=95, prep 0 s, run 241 s, 6.47 G/s; acceptance min 0.57 median 0.64; round trips/row median 0.0
+2026-12-08 09:44:03 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=35h..39c), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.0
+2026-12-08 09:48:03 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=40h..44c), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.57 median 0.65; round trips/row median 5.5
+2026-12-08 09:52:04 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=45h..49c), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.57 median 0.65; round trips/row median 0.0
+2026-12-08 09:56:05 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=50h..59h), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.56 median 0.64; round trips/row median 1.5
+2026-12-08 10:00:06 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=60h..69h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.55 median 0.65; round trips/row median 1.0
+2026-12-08 10:04:07 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=70h..79h), M=95, prep 0 s, run 240 s, 6.48 G/s; acceptance min 0.53 median 0.64; round trips/row median 2.5
+2026-12-08 10:08:08 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=80h..89h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.56 median 0.64; round trips/row median 2.0
+2026-12-08 10:12:09 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=90h..99h), M=95, prep 0 s, run 240 s, 6.48 G/s; acceptance min 0.57 median 0.65; round trips/row median 19.0
+2026-12-08 10:16:10 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=100h..109h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.51 median 0.64; round trips/row median 2.5
+2026-12-08 10:20:11 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=110h..119h), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.54 median 0.64; round trips/row median 5.5
+2026-12-08 10:24:12 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=120h..129h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.56 median 0.64; round trips/row median 7.0
+2026-12-08 10:28:13 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=130h..139h), M=95, prep 0 s, run 241 s, 6.47 G/s; acceptance min 0.58 median 0.64; round trips/row median 3.0
+2026-12-08 10:32:14 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=140h..149h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.50 median 0.64; round trips/row median 4.0
+2026-12-08 10:36:15 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=150h..159h), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.56 median 0.65; round trips/row median 1.5
+2026-12-08 10:40:16 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=160h..169h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.55 median 0.64; round trips/row median 2.0
+2026-12-08 10:44:17 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=170h..179h), M=95, prep 0 s, run 241 s, 6.47 G/s; acceptance min 0.52 median 0.65; round trips/row median 7.5
+2026-12-08 10:48:18 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=180h..189h), M=95, prep 0 s, run 241 s, 6.46 G/s; acceptance min 0.46 median 0.64; round trips/row median 4.0
+2026-12-08 10:52:19 main_lines_l20_p1.0_D1.3 L=128: 10 rows (k=190h..199h), M=95, prep 0 s, run 240 s, 6.47 G/s; acceptance min 0.56 median 0.64; round trips/row median 3.0
+2026-12-08 10:52:19 finished in 3.38 h
+PTX L128 DONE
+2026-12-08 10:52:27 PT: 26 (config, L, k, start) rows to do, 55.62 T spin updates; ladders /scratch/global/tomas.rojas_s/rfim/stage2/pt_ladders.json, exchange every 1 sweeps
+2026-12-08 10:58:04 weak_gauss_D0.5 L=256: 1 rows (k=0h..0h), M=204, prep 0 s, run 337 s, 6.35 G/s; acceptance min 0.62 median 0.66; round trips/row median 4.0
+2026-12-08 11:03:37 weak_gauss_D0.5 L=256: 1 rows (k=0c..0c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.58 median 0.66; round trips/row median 0.0
+2026-12-08 11:09:10 weak_gauss_D0.5 L=256: 1 rows (k=1h..1h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.46 median 0.66; round trips/row median 0.0
+2026-12-08 11:14:43 weak_gauss_D0.5 L=256: 1 rows (k=1c..1c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.55 median 0.66; round trips/row median 0.0
+2026-12-08 11:20:15 weak_gauss_D0.5 L=256: 1 rows (k=2h..2h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.26 median 0.66; round trips/row median 0.0
+2026-12-08 11:25:48 weak_gauss_D0.5 L=256: 1 rows (k=2c..2c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.62 median 0.66; round trips/row median 0.0
+2026-12-08 11:31:21 weak_gauss_D0.5 L=256: 1 rows (k=3h..3h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.33 median 0.66; round trips/row median 0.0
+2026-12-08 11:36:53 weak_gauss_D0.5 L=256: 1 rows (k=3c..3c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.62 median 0.66; round trips/row median 0.0
+2026-12-08 11:42:26 weak_gauss_D0.5 L=256: 1 rows (k=4h..4h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.63 median 0.66; round trips/row median 3.0
+2026-12-08 11:47:59 weak_gauss_D0.5 L=256: 1 rows (k=4c..4c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.62 median 0.66; round trips/row median 0.0
+2026-12-08 11:53:32 weak_gauss_D0.5 L=256: 1 rows (k=5h..5h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.61 median 0.66; round trips/row median 3.0
+2026-12-08 11:59:05 weak_gauss_D0.5 L=256: 1 rows (k=5c..5c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.61 median 0.66; round trips/row median 0.0
+2026-12-08 12:04:37 weak_gauss_D0.5 L=256: 1 rows (k=6h..6h), M=204, prep 0 s, run 332 s, 6.43 G/s; acceptance min 0.53 median 0.66; round trips/row median 0.0
+2026-12-08 12:10:10 weak_gauss_D0.5 L=256: 1 rows (k=6c..6c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.59 median 0.66; round trips/row median 0.0
+2026-12-08 12:15:43 weak_gauss_D0.5 L=256: 1 rows (k=7h..7h), M=204, prep 0 s, run 332 s, 6.43 G/s; acceptance min 0.61 median 0.66; round trips/row median 3.0
+2026-12-08 12:21:15 weak_gauss_D0.5 L=256: 1 rows (k=7c..7c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.57 median 0.66; round trips/row median 0.0
+2026-12-08 12:26:48 weak_gauss_D0.5 L=256: 1 rows (k=8h..8h), M=204, prep 0 s, run 332 s, 6.43 G/s; acceptance min 0.61 median 0.66; round trips/row median 0.0
+2026-12-08 12:32:21 weak_gauss_D0.5 L=256: 1 rows (k=8c..8c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.61 median 0.66; round trips/row median 0.0
+2026-12-08 12:37:54 weak_gauss_D0.5 L=256: 1 rows (k=9h..9h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.19 median 0.66; round trips/row median 0.0
+2026-12-08 12:43:26 weak_gauss_D0.5 L=256: 1 rows (k=9c..9c), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.58 median 0.66; round trips/row median 0.0
+2026-12-08 12:48:59 weak_gauss_D0.5 L=256: 1 rows (k=10h..10h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.62 median 0.66; round trips/row median 1.0
+2026-12-08 12:54:32 weak_gauss_D0.5 L=256: 1 rows (k=11h..11h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.63 median 0.66; round trips/row median 4.0
+2026-12-08 13:00:05 weak_gauss_D0.5 L=256: 1 rows (k=12h..12h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.53 median 0.66; round trips/row median 0.0
+2026-12-08 13:05:38 weak_gauss_D0.5 L=256: 1 rows (k=13h..13h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.53 median 0.66; round trips/row median 2.0
+2026-12-08 13:11:11 weak_gauss_D0.5 L=256: 1 rows (k=14h..14h), M=204, prep 0 s, run 333 s, 6.43 G/s; acceptance min 0.61 median 0.66; round trips/row median 1.0
+2026-12-08 13:16:43 weak_gauss_D0.5 L=256: 1 rows (k=15h..15h), M=204, prep 0 s, run 332 s, 6.43 G/s; acceptance min 0.63 median 0.66; round trips/row median 4.0
+2026-12-08 13:16:43 finished in 2.40 h
+PTX DONE

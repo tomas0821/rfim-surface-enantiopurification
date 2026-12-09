@@ -1,0 +1,8 @@
+ground_state matched exhaustive enumeration in 300/300 instances (exact integer energies)
+delta_star matched enumerated min-ratio in 80/80 instances (rel. tol 2e-3)
+delta_star on the largest diluted cluster matched enumeration in 40/40 instances
+L = 512, Delta = 3 solve: no int32 overflow
+wide ground_state matched exhaustive enumeration in 120/120 instances (scales up to 1e9, H down to 1e-6)
+int32 and wide graphs agree (same scale) in 10/10 instances
+L = 1024 wide solve at scale 1e+09: energy = cut check passed, 3.1 s
+L = 256 m(H) non-decreasing over the log grid: True; m(0) 0.0478, m(1e-4) 0.0486, m(0.3) 1.0000
