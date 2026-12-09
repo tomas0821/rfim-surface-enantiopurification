@@ -8,7 +8,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-5745-4255"
 license: CC-BY-4.0
 version: "1.0"
-date-released: 2026-12-08
+date-released: 2026-12-09
+doi: 10.5281/zenodo.25011312
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25011312
+    description: "Version 1.0, the files behind the paper"
+  - type: doi
+    value: 10.5281/zenodo.25011311
+    description: "All versions (concept DOI)"
 repository-code: "https://github.com/tomas0821/rfim-surface-enantiopurification"
 keywords:
   - random-field Ising model
