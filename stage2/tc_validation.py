@@ -28,6 +28,11 @@ plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.righ
 
 PC = 0.592746
 EXACT = {1.0: (2.269185, 0.0), 0.9: (1.901735, 1e-6), 0.75: (1.296417, 4e-6), 0.6: (0.44930, 4e-5)}
+# Converged eigenvalues λ_c (5 significant digits) from ZGC Table 6, converted by λ_c = 1/tanh(1/T_c); reproduces
+# their Table 1 at p = 0.9 and 0.75. Used for the "within 1.9 standard errors of the exact values" statement
+# (citation check 2026-12-09); the figure still shows Table 1 only.
+LAMBDA_T6 = {0.95: 2.24578, 0.9: 2.07386, 0.85: 1.89902, 0.8: 1.72202, 0.75: 1.54388, 0.7: 1.36628}
+EXACT_T6 = {1.0: 2.269185, **{p: 1 / np.arctanh(1 / lam) for p, lam in LAMBDA_T6.items()}}
 
 
 def t_lin(p):
@@ -60,6 +65,10 @@ for name, arr in (("hot", fine), ("ordered", cold)):
     z = (arr[:, 1] - ref) / arr[:, 2]
     print(f"{name:8s} starts: (ours - reference)/SE = " + ", ".join(f"p {p:.2f}: {x:+.1f}" for p, x in zip(arr[:, 0], z))
           + "   (reference: exact where tabulated, else T_lin)")
+
+for name, arr in (("hot", fine), ("ordered", cold)):
+    z = (arr[:, 1] - np.array([EXACT_T6[p] for p in arr[:, 0]])) / arr[:, 2]
+    print(f"{name:8s} starts vs exact (ZGC Table 6): " + ", ".join(f"p {p:.2f}: {x:+.2f}" for p, x in zip(arr[:, 0], z)))
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw=dict(width_ratios=(1.25, 1)))
 pp = np.linspace(PC + 1e-4, 1, 400)

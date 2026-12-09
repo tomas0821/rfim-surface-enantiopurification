@@ -13,7 +13,7 @@ the Stage 2 TI + PT melting temperatures (round 3: only 4 of 10 line cells discr
 0.03-0.10 J low; 0.29 J low for point fields at L = 64): an indicative, probably conservative boundary.
 
 Physical inputs (PLAN_EVIDENCE.md C6, C14; revised in referee round 1, 2026-12-07): J = 12.0 meV (139 K, T_c = 315 K);
-h_k/J ≈ 0.11 propylene oxide, 0.22-0.43 3-methylcyclohexanone (ΔΔE/2 from 0.5-1.0 kJ/mol; ≈ 1 kJ/mol on seven chiral Cu surfaces, Gellman et al. 2017; revised in round 3), ≈ 6 cysteine/Au (Greber et al. 2006, DFT). Aspartic acid:
+h_k/J ≈ 0.11 propylene oxide, 0.22-0.47 3-methylcyclohexanone (ΔΔE/2 from 0.5-1.1 kJ/mol: 0.5 on Cu(531), Huang 2008; 0.84 on Cu(643), Horvath & Gellman 2002; 0.63-1.08 on seven chiral Cu surfaces, Gellman et al. 2017, Table 1; upper end raised from 1.0 by the 2026-12-09 citation check), ≈ 6 cysteine/Au (Greber et al. 2006, DFT). Aspartic acid:
 1.24-1.49 at Cu(3,1,17)-type kinks (competitive-Langmuir ΔΔG = 3.15 ± 0.29 kJ/mol at 460 K, Yun & Gellman 2013, no
 aggregation on that surface, Yun & Gellman 2016; h_k = ΔΔG/2 per kink-bound molecule), and < 0.13 at the (111)-terrace
 kinks of Cu{653} (ΔΔG < 0.3 kJ/mol, Yun & Gellman 2016), drawn as an upper bound.
@@ -87,7 +87,7 @@ def hk_boundary(rho, ell, A, C, L=L_TARGET, T=0.0):
     return np.sqrt(A * sigma_ratio2(T) / np.log(L / C) / (rho * ell))
 
 
-MOLECULES = [("PO", 0.11, 0.11), ("3-MCH", 0.22, 0.43), ("Asp, Cu(3,1,17)-type kinks", 1.24, 1.49),
+MOLECULES = [("PO", 0.11, 0.11), ("3-MCH", 0.22, 0.47), ("Asp, Cu(3,1,17)-type kinks", 1.24, 1.49),
              ("Asp, (111)-terrace kinks (bound)", 0.13, 0.13), ("ML", 1.46, 1.70), ("Cys/Au", 6.0, 6.0)]
 # methyl lactate/Cu(643): kink TPD peaks 287/275 K (Fleming, King & Kadodwala, JPCC 112, 18299 (2008), SI) -> ΔΔE_des
 # 3.4-3.9 kJ/mol (Redhead; 3.92 in Fleming's thesis) -> h_k/J 1.46-1.70; (111) terraces; lateral interaction unknown.

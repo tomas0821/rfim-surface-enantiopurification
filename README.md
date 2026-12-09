@@ -20,6 +20,15 @@ It holds:
 The physical inputs of the regime map (kink fields, kink densities; Table 1 of the paper) are literature values, cited
 in the paper and entered in `stage3/regime_map.py`.
 
+## Versions
+
+- **1.1** (2026-12-09): after a check of every cited source, the 3-methylcyclohexanone kink field in
+  `stage3/regime_map.py` is 0.22–0.47 J (was 0.22–0.43 J; ΔΔE 0.5–1.1 kJ/mol), and the regime map
+  (`figures/regime_map.png`, `manuscript/figures/fig10_regime_map.png`, `stage3/regime_map.json`) is redrawn with it.
+  `stage2/tc_validation.py` also prints the deviation of each T_c(p) from the exact values of Zinati, Gori and
+  Codello (their Table 6), in standard errors. No simulation data changed.
+- **1.0** (2026-12-09): first release.
+
 ## Model in one paragraph
 
 Each site of an L × L square lattice holds the R (s = +1) or S (s = −1) enantiomer, or is vacant with probability

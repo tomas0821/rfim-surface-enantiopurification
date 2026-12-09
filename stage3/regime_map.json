@@ -83,36 +83,36 @@
    "molecule": "3-MCH",
    "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
    "ell": 1,
-   "log10_Lb_min": 1070.9297302381167,
+   "log10_Lb_min": 896.5525651338545,
    "log10_Lb_max": 145992.21663637913,
-   "log10_Lb_min_T_rep": 379.7948448200019,
+   "log10_Lb_min_T_rep": 318.05170359555916,
    "frozen_kinks": false
   },
   {
    "molecule": "3-MCH",
    "surface": "flat (111), 0.1\u20130.5\u00b0 miscut",
    "ell": 20,
-   "log10_Lb_min": 66.39164479013766,
+   "log10_Lb_min": 55.84416943071884,
    "log10_Lb_max": 8832.182175814363,
-   "log10_Lb_min_T_rep": 24.587271094627102,
+   "log10_Lb_min_T_rep": 20.852640701429998,
    "frozen_kinks": false
   },
   {
    "molecule": "3-MCH",
    "surface": "vicinal, steps 1\u20133 nm apart",
    "ell": 1,
-   "log10_Lb_min": 45.82499356220351,
+   "log10_Lb_min": 38.508808631471716,
    "log10_Lb_max": 3675.9770441729006,
-   "log10_Lb_min_T_rep": 16.82767254958278,
+   "log10_Lb_min_T_rep": 14.237171441641143,
    "frozen_kinks": false
   },
   {
    "molecule": "3-MCH",
    "surface": "vicinal, steps 1\u20133 nm apart",
    "ell": 20,
-   "log10_Lb_min": 4.386582691278916,
+   "log10_Lb_min": 3.9440518115292313,
    "log10_Lb_max": 223.96200291253703,
-   "log10_Lb_min_T_rep": 2.6326344109125923,
+   "log10_Lb_min_T_rep": 2.475943902793454,
    "frozen_kinks": false
   },
   {
