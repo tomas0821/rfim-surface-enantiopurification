@@ -5,12 +5,13 @@ Companion archive to
 > T. Rojas, *Robustness and limits of adsorption-induced enantiopurification on defective and stepped surfaces: a
 > random-field Ising study* (manuscript, 2026).
 
-Archived on Zenodo: version 1.1, [doi:10.5281/zenodo.25027558](https://doi.org/10.5281/zenodo.25027558) (1.0:
+Archived on Zenodo: version 1.2, [doi:10.5281/zenodo.25548827](https://doi.org/10.5281/zenodo.25548827) (1.1:
+[doi:10.5281/zenodo.25027558](https://doi.org/10.5281/zenodo.25027558); 1.0:
 [doi:10.5281/zenodo.25011312](https://doi.org/10.5281/zenodo.25011312)); all
 versions, [doi:10.5281/zenodo.25011311](https://doi.org/10.5281/zenodo.25011311). Cite the version DOI for the exact
 files behind the paper.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25027558.svg)](https://doi.org/10.5281/zenodo.25027558)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25548827.svg)](https://doi.org/10.5281/zenodo.25548827)
 
 It holds:
 - the exact ground-state solver (minimum cut, Dinkelbach iteration for breakup thresholds);
