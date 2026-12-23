@@ -1,0 +1,6 @@
+2026-12-22 17:11:50 PT: 30 (config, L, k, start) rows to do, 1.57 T spin updates; ladders /scratch/global/tomas.rojas_s/rfim/stage2/pt_ladders_wall.json, exchange every 1 sweeps
+2026-12-22 17:28:32 weak_lines_l20_D0.75 L=128: 5 rows (k=0h..4h), M=89, prep 0 s, run 1002 s, 0.73 G/s; acceptance min 0.58 median 0.68; round trips/row median 7.0
+2026-12-22 17:45:11 weak_lines_l20_D0.75 L=128: 5 rows (k=5h..9h), M=89, prep 0 s, run 999 s, 0.73 G/s; acceptance min 0.58 median 0.67; round trips/row median 17.0
+2026-12-22 17:47:56 weak_lines_l20_D0.75 L=64: 10 rows (k=0h..9h), M=25, prep 0 s, run 164 s, 0.62 G/s; acceptance min 0.60 median 0.67; round trips/row median 770.0
+2026-12-22 17:50:14 weak_lines_l20_D0.75 L=32: 10 rows (k=0h..9h), M=14, prep 0 s, run 138 s, 0.10 G/s; acceptance min 0.61 median 0.66; round trips/row median 3663.0
+2026-12-22 17:50:14 finished in 0.64 h

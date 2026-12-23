@@ -47,6 +47,9 @@ def main():
     ap.add_argument("--maxsites", type=int, default=1 << 23)
     ap.add_argument("--quick", action="store_true", help="sweeps / 10")
     ap.add_argument("--max-hours", type=float, default=1e9, help="launch no new batch after this many hours")
+    ap.add_argument("--kmin", type=int, default=0, help="first realisation (to split a cell over jobs)")
+    ap.add_argument("--wall", action="store_true",
+                    help="ord: confined to q > 0.7, up to the ladder top; high: confined to q <= 0.7")
     ap.add_argument("--device", default=None)
     ap.add_argument("--no-compile", action="store_true")
     args = ap.parse_args()
@@ -73,7 +76,7 @@ def main():
 
     def grids(name, L):
         lad = np.array(LAD[f"{name}|{L}"]["T"])
-        t_ord_top = TI_CONFIGS[name][0]
+        t_ord_top = lad[-1] if args.wall else TI_CONFIGS[name][0]
         T_ord = np.r_[lad[lad <= t_ord_top + 1e-9][::-1], low_grid(lad[0] - 0.025)]
         T_high = 1 / high_grid(1 / lad[-1])[1:][::-1]  # descending T, excluding beta = 0
         return {"ord": np.round(T_ord, 6), "high": np.round(T_high, 6)}
@@ -83,7 +86,7 @@ def main():
         for name in args.configs.split(","):
             n = args.nreal if args.nreal is not None else TI_CONFIGS[name][1]
             for br in ("ord", "high"):
-                for k in range(n):
+                for k in range(args.kmin, n):
                     if (name, L, k, br) not in done:
                         items.append((L, name, br, k))
     sw_of = {b: (s // 10 if args.quick else s) for b, s in SWEEPS.items()}
@@ -123,6 +126,8 @@ def main():
         seed = zlib.crc32(f"ti|{name}|{L}|{br}|{batch[0][3]}|{len(batch)}".encode())
         bt = Batch(L, np.array(h_), np.tile(Ts, len(batch)), occ=np.array(occ_), device=args.device, seed=seed,
                    compile=not args.no_compile).set_spins(np.array(s0_))
+        if args.wall:
+            bt.set_wall(np.array(ref_), "ord" if br == "ord" else "br")
         res = bt.run(sw, every=10, block=block, ref=np.array(ref_))
         w1 = window(res, sw // 2, sw)
         sel = res["block_end"] > sw // 2
@@ -138,6 +143,9 @@ def main():
                     row[q] = w1[q][s].tolist()
                 row["E_err"] = e_err[s].tolist()
                 row["qmin"] = qmin[s].tolist()
+                if args.wall:
+                    row["wall"] = "ord" if br == "ord" else "br"
+                    row["wall_rej"] = (bt.wall_rej[s] / bt.wall_try).tolist()
                 f.write(json.dumps(row) + "\n")
         t_run = time.perf_counter() - t0
         log(f"{name} L={L} {br}: {len(batch)} realisations (k={batch[0][3]}..{batch[-1][3]}), {nT} T, "

@@ -23,6 +23,15 @@ in the paper and entered in `stage3/regime_map.py`.
 
 ## Versions
 
+- **1.2** (2026-12): the revised manuscript.
+  - Tempering and integration repeated for L = 32, 64 and 128 with two separately sampled, non-overlapping regions of configuration space
+    (`stage2/results_wall`, `stage2/analysis_wall`; `code/test_wall.py` tests the method against exact enumeration). The
+    earlier runs (`results_pt*`) did not restrict the hot starts, so the ordered state could be counted twice. They are kept for
+    comparison; the L = 256 runs did not equilibrate and are not used in the revised paper.
+  - Breakup fields of kink lines with correlated signs (`stage1/correlated_kinks`).
+  - Figures redrawn and renumbered (`manuscript/figures`); the ten figures of the submitted version are in
+    `manuscript/figures_submitted`. All simulation sets are listed in `SIMULATIONS.md`.
+
 - **1.1** (2026-12-09): after a check of every cited source, the 3-methylcyclohexanone kink field in
   `stage3/regime_map.py` is 0.22–0.47 J (was 0.22–0.43 J; ΔΔE 0.5–1.1 kJ/mol), and the regime map
   (`figures/regime_map.png`, `manuscript/figures/fig10_regime_map.png`, `stage3/regime_map.json`) is redrawn with it.
@@ -54,18 +63,20 @@ acid on Cu(111)), and k_BT_c = 2.269 J. The breakup length is fitted as L_b = C 
 | `gates/` | Gates G2 (clean model: Onsager, T_c, the Entropy 2022 data), G2-GPU and G3/G3b (equilibration), with their results |
 | `stage1/stage1.py` | Stage 1 driver: exact T = 0 ground states, breakup thresholds, dilution grids, T = 0 amplification |
 | `stage1/s1_analyze.py` | Stage 1 analysis → `stage1/analysis/s1_report.txt`, `s1_summary.json` (Table 3 fits) |
-| `stage1/dilution_cap_fig.py`, `p1_grid.py`, `rho_check.py`, `snapshots_fig.py` | Wall tension under dilution (min-cut), the p = 1 grids, the ρ = 0.025 line test, ground-state snapshots (Fig. 3) |
+| `stage1/dilution_cap_fig.py`, `p1_grid.py`, `rho_check.py`, `snapshots_fig.py` | Wall tension under dilution (min-cut), the p = 1 grids, the ρ = 0.025 line test, ground-state snapshots (Fig. 2) |
 | `stage1/results_hpc/`, `stage1/results_local/` | Stage 1 results, one file per configuration (`<config>.jsonl`) |
 | `stage2/stage2.py` | Stage 2 driver (GPU Metropolis): main and weak finite-T sets, amplification above T_c, ee_s(ee_g), T_c(p) |
 | `stage2/pt_run.py`, `stage2/ti_run.py` | Parallel tempering and the thermodynamic-integration branch runs; ladders in `pt_ladders*.json` |
 | `stage2/s2_analyze.py`, `ti_analyze.py`, `tc_validation.py`, `sigma_length_check.py` | Stage 2 analysis: plain runs and T_c(p); equilibrium state from tempering and integration (T*_m); T_c(p) against Zinati, Gori and Codello; the σ(T) breakup-length estimate |
 | `stage2/results_hpc/` | Plain Metropolis runs (`main`, `weak`, `amp`, `ees`, `tc_*`), with snapshots |
 | `stage2/results_pt/`, `results_pt128x/`, `results_pt256/` | Tempering and integration: L ≤ 128 (ladder to T = 1.5), L = 128 kink lines (ladder to T = 0.8), L = 256 |
+| `stage2/results_wall/`, `ti_analyze_wall.py`, `wall_checks.py`, `phi_direct_*.py`, `k18_check.py` | Tempering and integration of the revised paper (Table 4, Fig. 6) and its checks → `stage2/analysis_wall/` |
+| `stage1/correlated_kinks/` | Kink lines with correlated signs: driver, results, analysis, size of the first reversal |
 | `stage2/analysis*/` | Reports and summaries of the three tempering runs (`ti_report.txt`, `ti_summary.json`) and of the plain runs |
-| `stage3/regime_map.py` | Regime map in physical units (Fig. 10) → `regime_map.json`, `regime_map_report.txt` |
+| `stage3/regime_map.py` | Regime map in physical units (Fig. 8) → `regime_map.json`, `regime_map_report.txt` |
 | `stage3/build_ladders_*.py` | Temperature ladders of the L = 128 extension and the L = 256 runs |
-| `stage3/review_checks.py` | The numbers added in the pre-submission review (Appendices B and E, Table 3 errors) → `review_checks.json` |
-| `manuscript/paper_figures.py` | Figs. 1, 2 and 4–9 at print size from the stored results |
+| `stage3/review_checks.py` | The numbers added in the pre-submission review (Appendices B and E of the submitted version, Table 3 errors) → `review_checks.json` |
+| `manuscript/paper_figures.py` | Figs. 1 and 3–7 at print size from the stored results; `old*` names draw the figures of the submitted version |
 | `manuscript/render_surface.py` | Fig. 1a, the stepped fcc(111) surface (OVITO) |
 | `manuscript/figures/` | The figures of the paper |
 | `figures/` | Working figures written by the gate and analysis scripts |
@@ -95,13 +106,13 @@ TI_OUT=stage2/analysis_pt128x python stage2/ti_analyze.py stage2/results_pt128x
 TI_OUT=stage2/analysis_pt256  python stage2/ti_analyze.py stage2/results_pt256
 python stage2/tc_validation.py
 python stage2/sigma_length_check.py
-PAPER=1 python stage3/regime_map.py              # Fig. 10
+PAPER=1 python stage3/regime_map.py              # Fig. 8
 python stage3/review_checks.py                   # review-round numbers
-python manuscript/paper_figures.py               # Figs. 1, 2, 4-9
+python manuscript/paper_figures.py               # Figs. 1, 3-7
 ```
 
 - **Hardware:** the analysis runs on a CPU in minutes.
-- **Extra packages:** `stage1/snapshots_fig.py` (Fig. 3) and `stage1/dilution_cap_fig.py` recompute ground states and
+- **Extra packages:** `stage1/snapshots_fig.py` (Fig. 2) and `stage1/dilution_cap_fig.py` recompute ground states and
   need PyMaxflow. `manuscript/render_surface.py` needs OVITO 3.17 (`pip install ovito`).
 - **Running the simulations:** `stage1/stage1.py` runs on CPUs; `stage2/*.py` need a CUDA GPU. The production runs used
   about 65 core-hours on the CPU nodes and about 12 A100 GPU-hours of the Universidad de Costa Rica cluster.

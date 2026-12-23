@@ -1,0 +1,105 @@
+main_lines_l20_p1.0_D1.1 L=32 n=200: T*_m median 1.953 +- 0.015 (IQR 1.867-2.059); broken at T=0 0 (0 degenerate); below ladder 6; multiple crossings 0
+    submitted analysis: median 1.954; new - old per realization: median -0.000, 5-95% -0.017 +0.008
+    <|m|> T:new/old 1.5:0.970/0.972  1.6:0.949/0.950  1.8:0.847/0.845  2:0.616/0.616  2.2:0.413/0.413
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0006, mean +0.0004 +- 0.0002; max |d<|m|>| 0.0018
+    round trips per layer: median 3491.5; wall rejection max: br 0.332, ord 0.205
+    converged unwalled PT: 50 (layer, T) points from T=1.97; walled - unwalled mean -0.0009, rms 0.0031; lowest-T part (50): -0.0009, rms 0.0031
+    plain cold runs that left the ordered basin: 377 (layer, T) points, Phi > 0 in 2 (max +0.3)
+main_lines_l20_p1.0_D1.1 L=64 n=200: T*_m median 1.616 +- 0.014 (IQR 1.455-1.734); broken at T=0 1 (0 degenerate); below ladder 0; multiple crossings 3
+    submitted analysis: median 1.610; new - old per realization: median -0.001, 5-95% -0.037 +0.029
+    <|m|> T:new/old 1.5:0.788/0.791  1.6:0.700/0.696  1.8:0.446/0.446  2:0.287/0.287  2.2:0.204/0.204
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0015, mean -0.0005 +- 0.0003; max |d<|m|>| 0.0028
+    round trips per layer: median 129.0; wall rejection max: br 0.254, ord 0.465
+    converged unwalled PT: 351 (layer, T) points from T=1.67; walled - unwalled mean -0.0006, rms 0.0042; lowest-T part (137): -0.0021, rms 0.0061
+    plain cold runs that left the ordered basin: 896 (layer, T) points, Phi > 0 in 0 (max -2.2)
+main_lines_l20_p1.0_D1.1 L=128 n=200: T*_m median 1.289 +- 0.023 (IQR 1.129-1.435); broken at T=0 6 (4 degenerate); below ladder 11; multiple crossings 0
+    submitted analysis: median 1.291; new - old per realization: median +0.000, 5-95% -0.011 +0.018
+    <|m|> T:new/old 0.8:0.942/0.946  1:0.865/0.864  1.25:0.684/0.683  1.5:0.362/0.357  1.6:0.297/0.296  1.8:0.224/0.224  2:0.152/0.152  2.2:0.107/0.107
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0024, mean -0.0108 +- 0.0012; max |d<|m|>| 0.0204
+    round trips per layer: median 6.0; wall rejection max: br 0.182, ord 0.774
+    converged unwalled PT: 3710 (layer, T) points from T=0.80; walled - unwalled mean -0.0017, rms 0.0103; lowest-T part (16): -0.0822, rms 0.0253
+    plain cold runs that left the ordered basin: 1142 (layer, T) points, Phi > 0 in 0 (max -8.8)
+main_lines_l20_p1.0_D1.3 L=32 n=200: T*_m median 1.853 +- 0.022 (IQR 1.742-2.000); broken at T=0 0 (0 degenerate); below ladder 15; multiple crossings 0
+    submitted analysis: median 1.856; new - old per realization: median -0.003, 5-95% -0.036 +0.008
+    <|m|> T:new/old 1.5:0.935/0.947  1.6:0.889/0.893  1.8:0.729/0.732  2:0.526/0.527  2.2:0.382/0.381
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0001, mean +0.0001 +- 0.0002; max |d<|m|>| 0.0003
+    round trips per layer: median 3649.5; wall rejection max: br 0.344, ord 0.274
+    converged unwalled PT: 63 (layer, T) points from T=1.70; walled - unwalled mean +0.0004, rms 0.0033; lowest-T part (13): +0.0000, rms 0.0034
+    plain cold runs that left the ordered basin: 524 (layer, T) points, Phi > 0 in 1 (max +0.8)
+main_lines_l20_p1.0_D1.3 L=64 n=200: T*_m median 1.424 +- 0.017 (IQR 1.220-1.584); broken at T=0 6 (4 degenerate); below ladder 3; multiple crossings 5
+    submitted analysis: median 1.431; new - old per realization: median -0.007, 5-95% -0.133 +0.073
+    <|m|> T:new/old 1.5:0.593/0.601  1.6:0.498/0.505  1.8:0.342/0.345  2:0.250/0.250  2.2:0.193/0.193
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0022, mean -0.0028 +- 0.0007; max |d<|m|>| 0.0050
+    round trips per layer: median 102.5; wall rejection max: br 0.248, ord 0.530
+    converged unwalled PT: 534 (layer, T) points from T=1.55; walled - unwalled mean -0.0016, rms 0.0070; lowest-T part (143): -0.0061, rms 0.0122
+    plain cold runs that left the ordered basin: 1057 (layer, T) points, Phi > 0 in 0 (max -2.4)
+main_lines_l20_p1.0_D1.3 L=128 n=200: T*_m median 1.012 +- 0.026 (IQR 0.695-1.208); broken at T=0 39 (39 degenerate); below ladder 17; multiple crossings 0
+    submitted analysis: median 1.014; new - old per realization: median +0.000, 5-95% -0.011 +0.019
+    <|m|> T:new/old 0.8:0.811/0.812  1:0.649/0.648  1.25:0.393/0.397  1.5:0.258/0.263  1.6:0.234/0.238  1.8:0.183/0.184  2:0.132/0.132  2.2:0.101/0.101
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0181, mean -0.0099 +- 0.0010; max |d<|m|>| 0.0241
+    round trips per layer: median 5.0; wall rejection max: br 0.160, ord 0.852
+    converged unwalled PT: 4094 (layer, T) points from T=0.80; walled - unwalled mean -0.0017, rms 0.0208; lowest-T part (34): +0.0196, rms 0.1494
+    plain cold runs that left the ordered basin: 1232 (layer, T) points, Phi > 0 in 0 (max -25.5)
+weak_gauss_D0.5 L=32 n=20: T*_m median 2.004 +- 0.016 (IQR 1.975-2.040); broken at T=0 0 (0 degenerate); below ladder 0; multiple crossings 0
+    submitted analysis: median 2.002; new - old per realization: median +0.000, 5-95% -0.005 +0.005
+    <|m|> T:new/old 1.8:0.935/0.935  2:0.787/0.788  2.2:0.449/0.449
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0005, mean +0.0001 +- 0.0001; max |d<|m|>| 0.0008
+    round trips per layer: median 10804.5; wall rejection max: br 0.120, ord 0.358
+    converged unwalled PT: 87 (layer, T) points from T=1.75; walled - unwalled mean +0.0005, rms 0.0045; lowest-T part (17): -0.0005, rms 0.0065
+    plain cold runs that left the ordered basin: 94 (layer, T) points, Phi > 0 in 1 (max +0.9)
+weak_gauss_D0.5 L=64 n=20: T*_m median 1.866 +- 0.014 (IQR 1.834-1.909); broken at T=0 0 (0 degenerate); below ladder 3; multiple crossings 0
+    submitted analysis: median 1.868; new - old per realization: median -0.004, 5-95% -0.027 +0.004
+    <|m|> T:new/old 1.8:0.822/0.825  2:0.409/0.407  2.2:0.174/0.174
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0004, mean +0.0001 +- 0.0002; max |d<|m|>| 0.0013
+    round trips per layer: median 2007.5; wall rejection max: br 0.053, ord 0.701
+    converged unwalled PT: 465 (layer, T) points from T=1.75; walled - unwalled mean +0.0012, rms 0.0045; lowest-T part (215): +0.0022, rms 0.0064
+    plain cold runs that left the ordered basin: 141 (layer, T) points, Phi > 0 in 0 (max -0.2)
+weak_gauss_D0.5 L=128 n=20: T*_m median 1.719 +- 0.010 (IQR 1.677-1.752); broken at T=0 0 (0 degenerate); below ladder 14; multiple crossings 0
+    submitted analysis: median 1.750; new - old per realization: median -0.013, 5-95% -0.074 +0.017
+    <|m|> T:new/old 1.8:0.482/0.491  2:0.166/0.164  2.2:0.081/0.081
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0061, mean +0.0006 +- 0.0006; max |d<|m|>| 0.0047
+    round trips per layer: median 276.0; wall rejection max: br 0.016, ord 0.966
+    converged unwalled PT: 1007 (layer, T) points from T=1.75; walled - unwalled mean +0.0005, rms 0.0059; lowest-T part (507): +0.0010, rms 0.0082
+    plain cold runs that left the ordered basin: 166 (layer, T) points, Phi > 0 in 0 (max -2.6)
+weak_lines_l20_D0.5 L=32 n=20: T*_m median 2.133 +- 0.015 (IQR 2.103-2.186); broken at T=0 0 (0 degenerate); below ladder 0; multiple crossings 0
+    submitted analysis: median 2.136; new - old per realization: median +0.000, 5-95% -0.004 +0.005
+    <|m|> T:new/old 1.8:0.957/0.956  2:0.905/0.904  2.2:0.614/0.615
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0004, mean +0.0003 +- 0.0003; max |d<|m|>| 0.0026
+    round trips per layer: median 376.0; wall rejection max: br 0.178, ord 0.220
+    converged unwalled PT: 14 (layer, T) points from T=2.35; walled - unwalled mean +0.0011, rms 0.0022; lowest-T part (14): +0.0011, rms 0.0022
+    plain cold runs that left the ordered basin: 67 (layer, T) points, Phi > 0 in 0 (max -0.0)
+weak_lines_l20_D0.5 L=64 n=20: T*_m median 2.080 +- 0.016 (IQR 2.025-2.103); broken at T=0 0 (0 degenerate); below ladder 0; multiple crossings 0
+    submitted analysis: median 2.081; new - old per realization: median -0.002, 5-95% -0.006 +0.003
+    <|m|> T:new/old 1.8:0.956/0.956  2:0.864/0.870  2.2:0.366/0.364
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0002, mean -0.0003 +- 0.0003; max |d<|m|>| 0.0017
+    round trips per layer: median 530.0; wall rejection max: br 0.089, ord 0.407
+    converged unwalled PT: 46 (layer, T) points from T=2.23; walled - unwalled mean -0.0005, rms 0.0026; lowest-T part (46): -0.0005, rms 0.0026
+    plain cold runs that left the ordered basin: 101 (layer, T) points, Phi > 0 in 0 (max -1.4)
+weak_lines_l20_D0.5 L=128 n=20: T*_m median 1.966 +- 0.023 (IQR 1.898-1.991); broken at T=0 0 (0 degenerate); below ladder 1; multiple crossings 2
+    submitted analysis: median 1.974; new - old per realization: median +0.001, 5-95% -0.009 +0.007
+    <|m|> T:new/old 1.8:0.889/0.887  2:0.510/0.491  2.2:0.192/0.192
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0002, mean -0.0001 +- 0.0005; max |d<|m|>| 0.0150
+    round trips per layer: median 78.5; wall rejection max: br 0.099, ord 0.709
+    converged unwalled PT: 529 (layer, T) points from T=1.75; walled - unwalled mean -0.0007, rms 0.0043; lowest-T part (122): -0.0006, rms 0.0078
+    plain cold runs that left the ordered basin: 125 (layer, T) points, Phi > 0 in 0 (max -5.1)
+weak_lines_l20_D0.75 L=32 n=20: T*_m median 2.060 +- 0.034 (IQR 1.980-2.149); broken at T=0 0 (0 degenerate); below ladder 0; multiple crossings 0
+    submitted analysis: median 2.056; new - old per realization: median -0.002, 5-95% -0.014 +0.007
+    <|m|> T:new/old 1.8:0.950/0.953  2:0.738/0.740  2.2:0.460/0.459
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0004, mean -0.0001 +- 0.0004; max |d<|m|>| 0.0073
+    round trips per layer: median 3398.5; wall rejection max: br 0.219, ord 0.161
+    converged unwalled PT: 25 (layer, T) points from T=2.07; walled - unwalled mean +0.0009, rms 0.0042; lowest-T part (25): +0.0009, rms 0.0042
+    plain cold runs that left the ordered basin: 50 (layer, T) points, Phi > 0 in 0 (max -0.6)
+weak_lines_l20_D0.75 L=64 n=20: T*_m median 1.923 +- 0.028 (IQR 1.820-1.971); broken at T=0 0 (0 degenerate); below ladder 2; multiple crossings 0
+    submitted analysis: median 1.924; new - old per realization: median -0.001, 5-95% -0.026 +0.008
+    <|m|> T:new/old 1.8:0.854/0.863  2:0.516/0.508  2.2:0.252/0.253
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median +0.0003, mean -0.0007 +- 0.0006; max |d<|m|>| 0.0022
+    round trips per layer: median 699.0; wall rejection max: br 0.087, ord 0.337
+    converged unwalled PT: 79 (layer, T) points from T=1.96; walled - unwalled mean -0.0005, rms 0.0024; lowest-T part (79): -0.0005, rms 0.0024
+    plain cold runs that left the ordered basin: 89 (layer, T) points, Phi > 0 in 0 (max -0.5)
+weak_lines_l20_D0.75 L=128 n=20: T*_m median 1.733 +- 0.034 (IQR 1.616-1.767); broken at T=0 0 (0 degenerate); below ladder 1; multiple crossings 0
+    submitted analysis: median 1.727; new - old per realization: median -0.004, 5-95% -0.016 +0.027
+    <|m|> T:new/old 1.8:0.411/0.433  2:0.246/0.246  2.2:0.144/0.143
+    drift (2nd half - 2nd quarter of the hot runs): T*_m median -0.0025, mean -0.0039 +- 0.0017; max |d<|m|>| 0.0198
+    round trips per layer: median 12.0; wall rejection max: br 0.170, ord 0.613
+    converged unwalled PT: 508 (layer, T) points from T=1.80; walled - unwalled mean -0.0001, rms 0.0022; lowest-T part (295): -0.0003, rms 0.0027
+    plain cold runs that left the ordered basin: 119 (layer, T) points, Phi > 0 in 0 (max -13.8)

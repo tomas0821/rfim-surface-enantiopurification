@@ -1,0 +1,5 @@
+2026-12-22 17:01:26 TI: 20 (config, L, k, branch) rows to do, 0.60 T spin updates
+2026-12-22 17:03:26 weak_gauss_D0.5 L=128 ord: 5 realisations (k=0..4), 97 T, 1.32 G/s incl. ground states, 121 s
+2026-12-22 17:05:24 weak_gauss_D0.5 L=128 ord: 5 realisations (k=5..9), 97 T, 1.35 G/s incl. ground states, 118 s
+2026-12-22 17:08:54 weak_gauss_D0.5 L=128 high: 10 realisations (k=0..9), 34 T, 1.33 G/s incl. ground states, 210 s
+2026-12-22 17:08:54 finished in 0.12 h

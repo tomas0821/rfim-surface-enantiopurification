@@ -1,0 +1,48 @@
+('1.0_D1.1', 32) layers with >=100 round trips 167, testable 28: Phi(integrated) - Phi(direct): median +0.05, IQR -0.10 +0.17, |d|>2 in 1: k20:-13.0
+('1.0_D1.1', 64) layers with >=100 round trips 77, testable 8: Phi(integrated) - Phi(direct): median -2.67, IQR -11.66 +10.26, |d|>2 in 7: k187:+16.9 k155:-13.6 k50:-12.9 k139:+11.8 k24:-11.2 k144:+9.8 k49:-5.6
+('1.0_D1.1', 128) layers with >=100 round trips 13, testable 1: Phi(integrated) - Phi(direct): median -81.92, IQR -81.92 -81.92, |d|>2 in 1: k72:-81.9
+('1.0_D1.3', 32) layers with >=100 round trips 161, testable 28: Phi(integrated) - Phi(direct): median -0.13, IQR -0.44 +0.08, |d|>2 in 4: k15:-9.2 k3:-4.0 k32:-3.4 k169:+2.9
+('1.0_D1.3', 64) layers with >=100 round trips 117, testable 14: Phi(integrated) - Phi(direct): median -7.50, IQR -30.68 +1.71, |d|>2 in 11: k33:-47.4 k1:-36.3 k77:-34.4 k156:-32.8 k6:-24.2 k182:-20.4 k130:+17.4 k188:-11.4 k22:+10.5 k158:-3.6
+('1.0_D1.3', 128) layers with >=100 round trips 18, testable 1: Phi(integrated) - Phi(direct): median -62.09, IQR -62.09 -62.09, |d|>2 in 1: k101:-62.1
+('20_D0.75', 32) layers with >=100 round trips 18, testable 6: Phi(integrated) - Phi(direct): median -0.07, IQR -0.21 +0.04, |d|>2 in 0: 
+('20_D0.75', 64) layers with >=100 round trips 8, testable 1: Phi(integrated) - Phi(direct): median -2.52, IQR -2.52 -2.52, |d|>2 in 1: k17:-2.5
+('l20_D0.5', 32) layers with >=100 round trips 20, testable 8: Phi(integrated) - Phi(direct): median +0.08, IQR +0.01 +0.14, |d|>2 in 0: 
+('uss_D0.5', 32) layers with >=100 round trips 20, testable 4: Phi(integrated) - Phi(direct): median -0.00, IQR -0.03 +0.03, |d|>2 in 0: 
+('uss_D0.5', 64) layers with >=100 round trips 17, testable 3: Phi(integrated) - Phi(direct): median -0.78, IQR -2.82 -0.29, |d|>2 in 1: k11:-4.9
+('uss_D0.5', 128) layers with >=100 round trips 12, testable 2: Phi(integrated) - Phi(direct): median -9.52, IQR -11.84 -7.21, |d|>2 in 2: k8:-14.2 k0:-4.9
+
+ladder sum of P (unwalled), per half of the run (_w0: second quarter), against sum of w (walled)
+('1.0_D1.1', 32) k20 dPhi -13.0 sum w 0.000 | hot: sum P 0.01,0.01 | cold: sum P 2.18,1.61
+('1.0_D1.1', 64) k24 dPhi -11.2 sum w 27.494 | hot: sum P 0.78,0.67 P [0.03 0.03 0.04 0.03] exp(Phi) [0.89 0.09 0.01 0.  ] | cold: sum P 8.81,7.50
+('1.0_D1.1', 64) k49 dPhi -5.6 sum w 21.493 | hot: sum P 0.40,0.62 P [0.15 0.17 0.12 0.11] exp(Phi) [0.91 0.08 0.   0.  ] | cold: sum P 6.17,6.01
+('1.0_D1.1', 64) k50 dPhi -12.9 sum w 19.659 | hot: sum P 0.41,0.54 P [0.02 0.06 0.11 0.13] exp(Phi) [0.87 0.11 0.01 0.  ]
+('1.0_D1.1', 64) k139 dPhi +11.8 sum w 28.003 | hot: sum P 0.03,0.59 P [0.49 0.04 0.01 0.  ] exp(Phi) [0.92 0.07 0.01 0.  ]
+('1.0_D1.1', 64) k144 dPhi +9.8 sum w 28.579 | hot: sum P 0.15,2.79
+('1.0_D1.1', 64) k155 dPhi -13.6 sum w 21.137 | hot: sum P 0.87,1.16 P [0.38 0.34 0.22 0.09] exp(Phi) [0.95 0.05 0.   0.  ]
+('1.0_D1.1', 64) k187 dPhi +16.9 sum w 30.494 | hot: sum P 1.03,1.02 P [0.94 0.06 0.   0.  ] exp(Phi) [0.93 0.06 0.   0.  ]
+('1.0_D1.1', 128) k72 dPhi -81.9 sum w 18.927 | hot: sum P 0.15,0.15 | hot: sum P 0.50,0.51 P [0.   0.   0.01 0.05] exp(Phi) [1. 0. 0. 0.]
+('1.0_D1.3', 32) k3 dPhi -4.0 sum w 0.050 | hot: sum P 1.02,1.01 P [0.85 0.12 0.02 0.01] exp(Phi) [0.85 0.13 0.02 0.  ] | cold: sum P 2.34,1.02 P [0.85 0.12 0.02 0.01] exp(Phi) [0.85 0.13 0.02 0.  ]
+('1.0_D1.3', 32) k15 dPhi -9.2 sum w 0.000 | hot: sum P 1.01,1.01 P [0.82 0.14 0.03 0.  ] exp(Phi) [0.82 0.15 0.03 0.01] | cold: sum P 1.46,0.97 P [0.8  0.14 0.02 0.  ] exp(Phi) [0.82 0.15 0.03 0.01]
+('1.0_D1.3', 32) k32 dPhi -3.4 sum w 0.089 | hot: sum P 0.02,0.01 | cold: sum P 2.06,1.02 P [0.86 0.12 0.02 0.  ] exp(Phi) [0.85 0.13 0.02 0.  ]
+('1.0_D1.3', 32) k169 dPhi +2.9 sum w 2.309 | hot: sum P 0.11,1.02 P [0.91 0.1  0.01 0.  ] exp(Phi) [0.9  0.09 0.01 0.  ]
+('1.0_D1.3', 64) k1 dPhi -36.3 sum w 4.209 | hot: sum P 0.09,0.35 | cold: sum P 3.49,2.63
+('1.0_D1.3', 64) k6 dPhi -24.2 sum w 13.781 | hot: sum P 0.01,0.05 | cold: sum P 1.28,1.03 P [0.87 0.12 0.01 0.  ] exp(Phi) [0.86 0.12 0.01 0.  ]
+('1.0_D1.3', 64) k22 dPhi +10.5 sum w 28.369 | hot: sum P 0.94,0.93 P [0.89 0.04 0.   0.  ] exp(Phi) [0.89 0.1  0.01 0.  ] | cold: sum P 7.98,8.08
+('1.0_D1.3', 64) k29 dPhi +2.4 sum w 24.696 | hot: sum P 0.67,0.58 P [0.22 0.15 0.09 0.05] exp(Phi) [0.95 0.05 0.   0.  ] | cold: sum P 6.60,6.00
+('1.0_D1.3', 64) k33 dPhi -47.4 sum w 2.496 | hot: sum P 0.07,0.07 | cold: sum P 1.64,0.24
+('1.0_D1.3', 64) k77 dPhi -34.4 sum w 8.106 | hot: sum P 0.12,0.40
+('1.0_D1.3', 64) k130 dPhi +17.4 sum w 30.912 | hot: sum P 1.03,1.00 P [0.95 0.05 0.   0.  ] exp(Phi) [0.94 0.05 0.   0.  ]
+('1.0_D1.3', 64) k156 dPhi -32.8 sum w 9.630 | hot: sum P 0.04,0.66 P [0.11 0.13 0.13 0.1 ] exp(Phi) [0.87 0.11 0.01 0.  ]
+('1.0_D1.3', 64) k158 dPhi -3.6 sum w 22.183 | hot: sum P 0.42,0.41
+('1.0_D1.3', 64) k182 dPhi -20.4 sum w 15.631 | hot: sum P 0.15,0.60 P [0.23 0.17 0.1  0.02] exp(Phi) [0.94 0.05 0.01 0.  ]
+('1.0_D1.3', 64) k188 dPhi -11.4 sum w 17.127 | hot: sum P 0.01,0.21
+('1.0_D1.3', 128) k101 dPhi -62.1 sum w 30.357 | hot: sum P 0.49,0.44 | hot: sum P 1.30,1.32 P [0.48 0.19 0.   0.  ] exp(Phi) [1. 0. 0. 0.]
+('20_D0.75', 64) k17 dPhi -2.5 sum w 0.201 | hot: sum P 1.18,1.01 P [0.88 0.1  0.01 0.  ] exp(Phi) [0.88 0.1  0.01 0.  ] | cold: sum P 2.10,2.10
+('uss_D0.5', 64) k11 dPhi -4.9 sum w 0.001 | hot: sum P 0.07,0.04 | cold: sum P 1.05,0.11
+('uss_D0.5', 128) k0 dPhi -4.9 sum w 0.024 | hot: sum P 0.16,0.17 | cold: sum P 1.59,1.21 P [0.76 0.25 0.09 0.02] exp(Phi) [0.9  0.09 0.01 0.  ]
+('uss_D0.5', 128) k8 dPhi -14.2 sum w 0.000 | hot: sum P 0.21,0.11 | cold: sum P 1.11,1.00 P [0.88 0.1  0.01 0.  ] exp(Phi) [0.88 0.1  0.01 0.  ]
+(32, 'agree') n 97 distance of sum P from an integer: median 0.240, 90% 0.456 (random: 0.25, 0.45)
+(32, 'outlier') n 9 distance of sum P from an integer: median 0.016, 90% 0.104 (random: 0.25, 0.45)
+(64, 'agree') n 9 distance of sum P from an integer: median 0.354, 90% 0.450 (random: 0.25, 0.45)
+(64, 'outlier') n 29 distance of sum P from an integer: median 0.205, 90% 0.414 (random: 0.25, 0.45)
+(128, 'outlier') n 8 distance of sum P from an integer: median 0.191, 90% 0.455 (random: 0.25, 0.45)

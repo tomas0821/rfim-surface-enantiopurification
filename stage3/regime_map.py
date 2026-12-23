@@ -248,7 +248,147 @@ def draw(paper):
     return path
 
 
-print("figure:", draw(PAPER))
+
+
+def draw_paper_r1():
+    """Fig. 10 of the revision (referee points R2.1, R2.2, R2.5): an illustration in units of J. Colors stop at 10^4, the
+    range the fits support; molecules sit in a side strip (thick: h_k with the Asp/Cu(111) J; thin: J three times larger
+    or smaller); panel (c) shows the L_b = 10^3 boundary only."""
+    fs, fs_s = 8, 6.8
+    plt.rcParams.update({"font.size": fs, "lines.linewidth": 1.1, "lines.markersize": 3.5})
+    fig = plt.figure(figsize=(5.0, 5.2))
+    top = fig.add_gridspec(1, 3, width_ratios=(1, 1, 0.52), wspace=0.07, left=0.125, right=0.985, top=0.962, bottom=0.525)
+    bot = fig.add_gridspec(1, 2, width_ratios=(1, 1.12), wspace=0.08, left=0.125, right=0.985, top=0.365, bottom=0.085)
+    a0 = fig.add_subplot(top[0])
+    ax = [a0, fig.add_subplot(top[1], sharey=a0)]
+    st = fig.add_subplot(top[2], sharey=a0)
+    c, lg = fig.add_subplot(bot[0]), fig.add_subplot(bot[1])
+    lg.axis("off")
+    ramp = [RAMP[0], RAMP[1], RAMP[3], RAMP[4]]
+    labs = ["$<10^2$", "$10^2$\u2013$10^3$", "$10^3$\u2013$10^4$", "$>10^4$ (beyond the range of the data)"]
+    lev = [-1e9, 2, 3, 4, 1e9]
+    for a, ell, ttl in zip(ax, (1, 20), (r"$\bf{(a)}$ point kinks", "$\\bf{(b)}$ kink lines, \u2113 = 20")):
+        A, C = FITS[ell]
+        a.contourf(R, Hk, np.clip(log10_Lb(R, Hk, ell, A, C), -1, 50), levels=lev, cmap=ListedColormap(ramp), norm=BoundaryNorm(lev, 4))
+        a.plot(rho, hk_boundary(rho, ell, A, C), color=INK, lw=1.2, label="$L_b=10^3$, $T=0$")
+        a.plot(rho, hk_boundary(rho, ell, A, C, T=T_REP), color=INK, lw=1.2, ls="--", label=f"$L_b=10^3$, $T={T_REP:g}J$ (indicative)")
+        if ell == 20:
+            for e2, col in ((5, PAL[1]), (50, PAL[6])):
+                yb = hk_boundary(rho, e2, *FITS[e2])
+                a.plot(rho, yb, color=col, lw=1.0)
+                i = np.argmin(np.abs(rho - (2e-3 if e2 == 5 else 0.3)))
+                a.text(rho[i], yb[i], f"\u2113={e2}", color=INK, fontsize=fs_s - 0.6, ha="center", va="center",
+                       bbox=dict(facecolor="white", edgecolor=col, lw=0.6, pad=0.8))
+        a.axhspan(2, 10, facecolor="none", hatch="////", edgecolor=GREY, lw=0)
+        a.text(1.3e-5, 2.3, r"$h_k>2J$: local pinning", fontsize=fs_s, color=INK, zorder=5,
+               bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.9))
+        for (_, r1, r2), lab in zip(SURFACES, ("flat", "vicinal")):
+            a.axvspan(r1, r2, ymin=0.0, ymax=0.025, color=INK, lw=0)
+            a.text(np.sqrt(r1 * r2), 0.058, lab, ha="center", va="bottom", fontsize=fs_s, color=INK)
+        a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(1e-5, 1); a.set_ylim(0.05, 10)
+        a.set_xticks([1e-4, 1e-2, 1])
+        a.set_xlabel(r"kink density $\rho$ (per site)")
+        a.set_title(ttl, fontsize=fs, loc="left")
+    ax[0].set_ylabel(r"kink field $h_k/J$")
+    plt.setp(ax[1].get_yticklabels(), visible=False)
+    for x, (lab, h1, h2) in enumerate((("PO", 0.11, 0.11), ("Asp*", 0.13, 0.13), ("3-MCH", 0.22, 0.47), ("Asp/ML", 1.24, 1.70), ("Cys", 6.0, 6.0))):
+        lo, hi = max(h1 / 3, 0.05), min(h2 * 3, 10)
+        st.plot([x, x], [lo, hi], color=MUTED, lw=0.9, solid_capstyle="butt")
+        if h2 > h1:
+            st.plot([x, x], [h1, h2], color=INK, lw=4, solid_capstyle="butt")
+        else:
+            st.plot([x], [h1], "v" if "*" in lab else "o", color=INK, ms=4)
+    st.set_xlim(-0.6, 4.6)
+    st.set_xticks(range(5)); st.set_xticklabels(["PO", "Asp*", "3-MCH", "Asp/ML", "Cys"], rotation=90, fontsize=fs_s)
+    st.tick_params(axis="x", length=0); st.tick_params(axis="y", which="both", length=0)
+    plt.setp(st.get_yticklabels(), visible=False)
+    st.spines["left"].set_visible(False)
+    st.set_title("for orientation", fontsize=fs_s, loc="left")
+    for fam, mk, lab, col in (("gauss", "o", "point fields", PAL[0]), ("lines_l20", "s", "lines, \u2113 = 20", PAL[1])):
+        f = f_dil(fam, 1e3)
+        c.plot(PS, f, mk + "-", color=col, label=lab)
+        out["vacancies"][f"{fam}|1e+03"] = dict(zip(map(str, PS), map(float, f)))
+    c.set_xlim(1.02, 0.68); c.set_ylim(0, 1.05)
+    c.set_xlabel("site occupation $p$"); c.set_ylabel(r"boundary shift $f(p)$")
+    c.set_title(r"$\bf{(c)}$ vacancies, $L_b=10^3$", fontsize=fs, loc="left")
+    c.legend(fontsize=fs_s, loc="lower left", handlelength=2.0)
+    h, l = ax[0].get_legend_handles_labels()
+    lg.legend([plt.Rectangle((0, 0), 1, 1, fc=k, ec=GREY, lw=0.4) for k in ramp] + h, labs + l, loc="center left", fontsize=fs_s,
+              title="breakup length $L_b$ (lattice spacings)", title_fontsize=fs_s + 0.4, handlelength=1.8, alignment="left")
+    path = os.path.join(ROOT, "manuscript", "figures", "fig10_regime_map.png")
+    fig.savefig(path, dpi=300)
+    plt.close(fig)
+    return path
+
+
+def draw_paper_r1b():
+    """Fig. 10 of the revision (referee points R2.1, R2.2, R2.5): an illustration in units of J. Colors stop at 10^4, the
+    range the fits support; molecules sit in a side strip (thick: h_k with the Asp/Cu(111) J; thin: J three times larger
+    or smaller); panel (c) shows the L_b = 10^3 boundary only."""
+    fs, fs_s = 8, 6.8
+    plt.rcParams.update({"font.size": fs, "lines.linewidth": 1.1, "lines.markersize": 3.5})
+    fig = plt.figure(figsize=(5.0, 3.55))
+    top = fig.add_gridspec(1, 3, width_ratios=(1, 1, 0.52), wspace=0.07, left=0.125, right=0.985, top=0.945, bottom=0.375)
+    a0 = fig.add_subplot(top[0])
+    ax = [a0, fig.add_subplot(top[1], sharey=a0)]
+    st = fig.add_subplot(top[2], sharey=a0)
+    ramp = [RAMP[0], RAMP[1], RAMP[3], RAMP[4]]
+    labs = ["$<10^2$", "$10^2$\u2013$10^3$", "$10^3$\u2013$10^4$", "$>10^4$ (beyond the range of the data)"]
+    lev = [-1e9, 2, 3, 4, 1e9]
+    for a, ell, ttl in zip(ax, (1, 20), (r"$\bf{(a)}$ point kinks", "$\\bf{(b)}$ kink lines, \u2113 = 20")):
+        A, C = FITS[ell]
+        a.contourf(R, Hk, np.clip(log10_Lb(R, Hk, ell, A, C), -1, 50), levels=lev, cmap=ListedColormap(ramp), norm=BoundaryNorm(lev, 4))
+        a.plot(rho, hk_boundary(rho, ell, A, C), color=INK, lw=1.2, label="$L_b=10^3$, $T=0$")
+        a.plot(rho, hk_boundary(rho, ell, A, C, T=T_REP), color=INK, lw=1.2, ls="--", label=f"$L_b=10^3$, $T={T_REP:g}J$ (indicative)")
+        fv = float(f_dil("gauss" if ell == 1 else "lines_l20", 1e3)[list(PS).index(0.8)])
+        a.plot(rho, fv * hk_boundary(rho, ell, A, C), color=INK, lw=1.2, ls=":", label="$L_b=10^3$, $T=0$, 20 % vacancies")
+        if ell == 20:
+            for e2, col in ((5, PAL[1]), (50, PAL[6])):
+                yb = hk_boundary(rho, e2, *FITS[e2])
+                a.plot(rho, yb, color=col, lw=1.0)
+                i = np.argmin(np.abs(rho - (2e-3 if e2 == 5 else 0.3)))
+                a.text(rho[i], yb[i], f"\u2113={e2}", color=INK, fontsize=fs_s - 0.6, ha="center", va="center",
+                       bbox=dict(facecolor="white", edgecolor=col, lw=0.6, pad=0.8))
+        a.axhspan(2, 10, facecolor="none", hatch="////", edgecolor=GREY, lw=0)
+        a.text(1.3e-5, 2.3, r"$h_k>2J$: local pinning", fontsize=fs_s, color=INK, zorder=5,
+               bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.9))
+        for (_, r1, r2), lab in zip(SURFACES, ("flat", "vicinal")):
+            a.axvspan(r1, r2, ymin=0.0, ymax=0.025, color=INK, lw=0)
+            a.text(np.sqrt(r1 * r2), 0.058, lab, ha="center", va="bottom", fontsize=fs_s, color=INK)
+        a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(1e-5, 1); a.set_ylim(0.05, 10)
+        a.set_xticks([1e-4, 1e-2, 1])
+        a.set_xlabel(r"kink density $\rho$ (per site)")
+        a.set_title(ttl, fontsize=fs, loc="left")
+    ax[0].set_ylabel(r"kink field $h_k/J$")
+    plt.setp(ax[1].get_yticklabels(), visible=False)
+    for x, (lab, h1, h2) in enumerate((("PO", 0.11, 0.11), ("Asp*", 0.13, 0.13), ("3-MCH", 0.22, 0.47), ("Asp/ML", 1.24, 1.70), ("Cys", 6.0, 6.0))):
+        lo, hi = max(h1 / 3, 0.05), min(h2 * 3, 10)
+        st.plot([x, x], [lo, hi], color=MUTED, lw=0.9, solid_capstyle="butt")
+        if h2 > h1:
+            st.plot([x, x], [h1, h2], color=INK, lw=4, solid_capstyle="butt")
+        else:
+            st.plot([x], [h1], "v" if "*" in lab else "o", color=INK, ms=4)
+    st.set_xlim(-0.6, 4.6)
+    st.set_xticks(range(5)); st.set_xticklabels(["PO", "Asp*", "3-MCH", "Asp/ML", "Cys"], rotation=90, fontsize=fs_s)
+    st.tick_params(axis="x", length=0); st.tick_params(axis="y", which="both", length=0)
+    plt.setp(st.get_yticklabels(), visible=False)
+    st.spines["left"].set_visible(False)
+    st.set_title("for orientation", fontsize=fs_s, loc="left")
+    for fam in ("gauss", "lines_l20"):
+        out["vacancies"][f"{fam}|1e+03"] = dict(zip(map(str, PS), map(float, f_dil(fam, 1e3))))
+    h, l = ax[0].get_legend_handles_labels()
+    lgd = [plt.Rectangle((0, 0), 1, 1, fc=k, ec=GREY, lw=0.4) for k in ramp]
+    fig.legend(lgd, labs, loc="lower left", bbox_to_anchor=(0.03, 0.0), fontsize=fs_s, handlelength=1.6, labelspacing=0.3,
+               title="$L_b$ (lattice spacings)", title_fontsize=fs_s, alignment="left")
+    fig.legend(h, l, loc="lower left", bbox_to_anchor=(0.54, 0.0), fontsize=fs_s, handlelength=2.0, labelspacing=0.3,
+               title="boundaries", title_fontsize=fs_s, alignment="left")
+    path = os.path.join(ROOT, "manuscript", "figures", "fig08_regime_map.png")
+    fig.savefig(path, dpi=300)
+    plt.close(fig)
+    return path
+
+
+print("figure:", draw_paper_r1b() if PAPER else draw(False))
 
 drift_rel = {}
 for Lt in (1e3, 1e6, 1e9):

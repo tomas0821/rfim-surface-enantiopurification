@@ -1,0 +1,5 @@
+ell 20 L  256 indep       n 60 (never 0) h_b 0.863 +- 0.017  ratio 1.000 +- 0.028 (asympt. 1.00)  frac h*>=2J 0.00  cpu 0.45 s
+ell 20 L  256 alt         n 60 (never 0) h_b 1.205 +- 0.008  ratio 1.397 +- 0.030 (asympt. inf)  frac h*>=2J 0.00  cpu 0.79 s
+ell 20 L  256 stack4      n 60 (never 0) h_b 0.525 +- 0.013  ratio 0.608 +- 0.020 (asympt. 0.50)  frac h*>=2J 0.00  cpu 0.60 s
+ell 20 L  256 stack4alt   n 60 (never 0) h_b 0.847 +- 0.011  ratio 0.982 +- 0.023 (asympt. inf)  frac h*>=2J 0.00  cpu 0.55 s
+wall 26 s, cpu 143 s

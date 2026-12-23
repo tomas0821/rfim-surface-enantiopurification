@@ -1,0 +1,15 @@
+p1.0_D1.1 L=32: 6 converged crossings among 50 layers; walled - direct T*_m: median -0.0011, mean -0.0025, range -0.013 +0.004; |diff|>0.03: 
+p1.0_D1.1 L=64: 2 converged crossings among 50 layers; walled - direct T*_m: median +0.0033, mean +0.0033, range +0.002 +0.004; |diff|>0.03: ; broken-GS layers d<|m|> mean -0.000
+p1.0_D1.1 L=128: 2 converged crossings among 50 layers; walled - direct T*_m: median -0.0527, mean -0.0527, range -0.054 -0.052; |diff|>0.03: k18 1.732/1.785, k18 1.732/1.784; broken-GS layers d<|m|> mean -0.038
+p1.0_D1.3 L=32: 7 converged crossings among 50 layers; walled - direct T*_m: median -0.0026, mean -0.0293, range -0.193 +0.004; |diff|>0.03: k15 1.308/1.501
+p1.0_D1.3 L=64: 5 converged crossings among 50 layers; walled - direct T*_m: median +0.0068, mean +0.0078, range -0.001 +0.019; |diff|>0.03: ; broken-GS layers d<|m|> mean +0.022
+p1.0_D1.3 L=128: 1 converged crossings among 50 layers; walled - direct T*_m: median -0.0824, mean -0.0824, range -0.082 -0.082; |diff|>0.03: k18 1.552/1.635; broken-GS layers d<|m|> mean -0.007
+auss_D0.5 L=32: 16 converged crossings among 20 layers; walled - direct T*_m: median +0.0004, mean +0.0005, range -0.005 +0.006; |diff|>0.03: 
+auss_D0.5 L=64: 12 converged crossings among 20 layers; walled - direct T*_m: median -0.0010, mean -0.0010, range -0.008 +0.004; |diff|>0.03: 
+auss_D0.5 L=128: 1 converged crossings among 20 layers; walled - direct T*_m: median +0.0147, mean +0.0147, range +0.015 +0.015; |diff|>0.03: 
+_l20_D0.5 L=32: 1 converged crossings among 20 layers; walled - direct T*_m: median +0.0045, mean +0.0045, range +0.005 +0.005; |diff|>0.03: 
+_l20_D0.5 L=64: 4 converged crossings among 20 layers; walled - direct T*_m: median -0.0007, mean -0.0007, range -0.003 +0.002; |diff|>0.03: 
+_l20_D0.5 L=128: 2 converged crossings among 20 layers; walled - direct T*_m: median +0.0046, mean +0.0046, range +0.001 +0.008; |diff|>0.03: 
+l20_D0.75 L=32: 3 converged crossings among 20 layers; walled - direct T*_m: median -0.0041, mean -0.0032, range -0.004 -0.001; |diff|>0.03: 
+l20_D0.75 L=64: 1 converged crossings among 20 layers; walled - direct T*_m: median +0.0008, mean +0.0008, range +0.001 +0.001; |diff|>0.03: 
+l20_D0.75 L=128: 1 converged crossings among 20 layers; walled - direct T*_m: median +0.0019, mean +0.0019, range +0.002 +0.002; |diff|>0.03: 

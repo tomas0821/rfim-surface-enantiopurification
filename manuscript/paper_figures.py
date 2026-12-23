@@ -119,13 +119,13 @@ def log2_L_axis(ax, Ls):
 # ------------------------------------------------------------------------------------------------ fig 1: model --------
 def fig01():
     rng = np.random.default_rng(7)  # same sketch as make_figures.fig_model
-    NX, NY = 26, 13
-    steps = [3.5, 7.5, 11.5]
+    NX, NY = 26, 10
+    steps = [2.5, 5.5, 8.5]
     s = np.ones((NY, NX), int)
     yy, xx = np.mgrid[0:NY, 0:NX]
-    s[((xx - 19) ** 2 / 16 + (yy - 5.5) ** 2 / 6) < 1] = -1
+    s[((xx - 19) ** 2 / 16 + (yy - 4.0) ** 2 / 4) < 1] = -1
     vac = rng.random((NY, NX)) < 0.06
-    x0, x1, y0, y1 = -2.3, 34.2, -1.85, 12.55
+    x0, x1, y0, y1 = -2.3, 34.2, -1.75, 9.5
     H = WIDTH * (y1 - y0) / (x1 - x0)
     # (a) OVITO render of a stepped fcc(111) surface (manuscript/render_surface.py, structviz venv), if present
     render = os.path.join(HERE, "figures", "fig01a_surface.png")
@@ -171,21 +171,21 @@ def fig01():
             else:
                 ax.plot(x, y, "o", ms=5.2, color=R_COL if s[y, x] > 0 else S_COL, mec="white", mew=0.3, zorder=3)
     for x, sg in ((2, 1), (6, -1), (9, 1), (13, -1), (17, -1), (22, 1)):   # random-sign point kinks, step row y = 3
-        ax.plot(x, 3, marker="^" if sg > 0 else "v", ms=8.0, mfc="none", mec=INK, mew=0.9, zorder=4)
-    ax.add_patch(Rectangle((4.55, 6.6), 10.9, 0.8, fc="none", ec="#6a4ce2", lw=1.3, zorder=4))
+        ax.plot(x, 2, marker="^" if sg > 0 else "v", ms=8.0, mfc="none", mec=INK, mew=0.9, zorder=4)
+    ax.add_patch(Rectangle((4.55, 4.6), 10.9, 0.8, fc="none", ec="#6a4ce2", lw=1.3, zorder=4))
     for x in range(5, 16):                                                # same-sign kink line, step row y = 7
-        ax.plot(x, 7, marker="^", ms=5.6, mfc="#6a4ce2", mec="#6a4ce2", zorder=4)
+        ax.plot(x, 5, marker="^", ms=5.6, mfc="#6a4ce2", mec="#6a4ce2", zorder=4)
     tx = NX - 0.1
-    ax.text(tx, 3.0, "random-sign\npoint kinks", fontsize=7, va="center", ha="left", color=INK, linespacing=1.1)
-    ax.text(tx, 7.0, "same-sign kink line\n($\\ell$ sites, one sign)", fontsize=7, va="center", ha="left", color=INK,
+    ax.text(tx, 2.0, "random-sign\npoint kinks", fontsize=7, va="center", ha="left", color=INK, linespacing=1.1)
+    ax.text(tx, 5.0, "same-sign kink line\n($\\ell$ sites, one sign)", fontsize=7, va="center", ha="left", color=INK,
             linespacing=1.1)
-    ax.text(tx, 11.5, "straight step\n(achiral)", fontsize=7, va="center", ha="left", color=INK, linespacing=1.1)
+    ax.text(tx, 8.5, "straight step\n(achiral)", fontsize=7, va="center", ha="left", color=INK, linespacing=1.1)
     ax.plot([1, 2], [1, 1], color=INK, lw=2.0, zorder=2)                  # coupling J
     ax.text(1.5, 0.28, "$J$", ha="center", va="center", fontsize=8, color=INK)
-    ax.plot([23, 23], [11, 12], color=OI["green"], lw=2.4, zorder=2)       # coupling J' across a step
-    ax.text(23.5, 11.42, "$J'$", ha="center", va="center", fontsize=8, color=INK, zorder=6)
-    ax.annotate("", xy=(-1.2, 3.5), xytext=(-1.2, 7.5), arrowprops=dict(arrowstyle="<->", color=INK, lw=0.8))
-    ax.text(-1.55, 5.5, "$W$", ha="right", va="center", fontsize=8, color=INK)
+    ax.plot([23, 23], [8, 9], color=OI["green"], lw=2.4, zorder=2)       # coupling J' across a step
+    ax.text(23.5, 8.42, "$J'$", ha="center", va="center", fontsize=8, color=INK, zorder=6)
+    ax.annotate("", xy=(-1.2, 2.5), xytext=(-1.2, 5.5), arrowprops=dict(arrowstyle="<->", color=INK, lw=0.8))
+    ax.text(-1.55, 4.0, "$W$", ha="right", va="center", fontsize=8, color=INK)
     yl = -1.15
     ax.text(-0.3, yl, "uniform field $h + h_0$ on every site", fontsize=7, va="center", color=INK)
     ax.plot(13.6, yl, "o", ms=5.2, color=R_COL)
@@ -554,6 +554,40 @@ def fig08(summary=os.path.join(ROOT, "stage2", "analysis", "ti_summary.json"), e
     save(fig, out)
 
 
+def fig08_wall():
+    """Fig. 8 of the revision: walled runs (stage2/analysis_wall/wall_summary.json), L = 32, 64, 128; same layout as fig08."""
+    S = jload("stage2", "analysis_wall", "wall_summary.json")
+    fig = newfig(3.85)
+    ax = fig.subplots(2, 2, sharex=True)
+    for j, D in enumerate(("1.1", "1.3")):
+        cfg = f"main_lines_l20_p1.0_D{D}"
+        for L in (32, 64, 128):
+            s, col = S[f"{cfg}|{L}"], LCOL[L]
+            T = np.array(s["T"])
+            if np.any(np.array(s["am_hi"]) - np.array(s["am_lo"]) > 1e-4):
+                ax[0, j].fill_between(T, s["am_lo"], s["am_hi"], color=col, alpha=0.18, lw=0)
+            ax[0, j].errorbar(T, s["am"], s["am_se"], fmt="-o", ms=1.8, lw=1.0, color=col, **EB)
+            ax[1, j].plot(T, s["f_ord"], "-", color=col, lw=1.1)
+            pc = _plain_cold(cfg, L, set(range(s["n"])))
+            keep = pc[0] <= T.max() + 0.06
+            ax[0, j].plot(pc[0][keep], pc[1][keep], "--", color=col, lw=0.9)
+        panel(ax[0, j], "ab"[j], f"kink lines $\\ell$ = 20, {DEFF} = {D}")
+        panel(ax[1, j], "cd"[j])
+        ax[0, j].set_ylim(0, 1.02)
+        ax[1, j].set_ylim(-0.02, 1.02)
+        ax[1, j].set_xlabel("$k_BT/J$")
+    ax[0, 0].set_xlim(0.76, 2.24)
+    ax[0, 0].set_ylabel(r"$\langle|m|\rangle$")
+    ax[1, 0].set_ylabel(r"fraction with $\langle|m|\rangle \geq 0.8$")
+    for a in (ax[0, 1], ax[1, 1]):
+        a.set_yticklabels([])
+    hs = [Line2D([], [], color=LCOL[L], lw=1.4, label=f"$L$ = {L}") for L in (32, 64, 128)]
+    hs += [Line2D([], [], color=INK, lw=1.0, marker="o", ms=1.8, label="equilibrium (PT + TI)"),
+           Line2D([], [], color=INK, lw=0.9, ls="--", label="plain cold start")]
+    fig.legend(handles=hs, loc="outside upper center", ncol=len(hs), handlelength=1.8, columnspacing=1.1)
+    save(fig, "fig08_finite_T_lines.png")
+
+
 # ----------------------------------------------------------------------------------------- fig 9: above T_c ----------
 def fig09():
     S2 = jload("stage2", "analysis", "s2_summary.json")
@@ -607,12 +641,244 @@ def fig09():
     return out
 
 
-FIGS = dict(fig01=fig01, fig02=fig02, fig04=fig04, fig05=fig05, fig06=fig06, fig07=fig07, fig08=fig08, fig09=fig09)
+# ================================================================ revision 1: shortened figures (2026-12-22) ========
+def fig03_r1():
+    """Breakup: old Fig. 4a, b (point fields) and Fig. 5a, b (kink lines) in one 2 x 2 figure."""
+    S1 = jload("stage1", "analysis", "s1_summary.json")
+    B = S1["breakup"]
+    g1 = jload("pilot", "results", "g1_summary.json")["sizes"]
+    rows = jsonl("stage1", "results_hpc", "gauss.jsonl")
+    fig = newfig(3.45)
+    ax = fig.subplots(2, 2)
+    a = ax[0, 0]
+    x = np.linspace(0.45, 1.22, 500)
+    for L in sorted({r["L"] for r in rows}):
+        v = np.array([r["deff_star"] for r in rows if r["L"] == L])
+        a.plot(x, [np.mean(v > xx) for xx in x], color=LCOL[L], lw=1.1, label=f"$L$ = {L}")
+    a.axhline(0.5, color=GREY, lw=0.6, ls=":")
+    a.set(xlabel=r"$\Delta/J$", ylabel=r"$P_{\rm FM}$", xlim=(0.42, 1.24), ylim=(-0.03, 1.05))
+    a.legend(loc="upper right", handlelength=1.2)
+    panel(a, "a", "Gaussian point fields")
+    b = ax[0, 1]
+    hm = []
+    for name, col, lab in (("gauss", OI["blue"], "Gaussian points"), ("kinks_r0.3", OI["verm"], r"point kinks, $\rho$ = 0.3")):
+        t = B[name]["sizes"]
+        Ls = sorted(t, key=int)
+        hm.append(b.errorbar([1 / t[L]["Delta_b"] ** 2 for L in Ls], [int(L) for L in Ls],
+                             xerr=[2 * t[L]["err"] / t[L]["Delta_b"] ** 3 for L in Ls], fmt="o", color=col, ms=3.8,
+                             label=lab, zorder=3, **EB))
+    hm.append(b.plot([1 / v["delta_b"] ** 2 for v in g1.values()], [int(k) for k in g1], "s", mfc="none", mew=0.8,
+                     color=GREY, ms=3.4, label="pilot, $L$ = 16\u2013362")[0])
+    fit = B["gauss"]["fit"]
+    xx = np.linspace(0.6, 4.2, 100)
+    hf = b.plot(xx, fit["C"] * np.exp(fit["A"] * xx), color=OI["blue"], lw=0.9, label=f"fit $L \\geq$ 128: $A$ = {fit['A']:.2f}")
+    b.set_yscale("log")
+    b.set(xlim=(0.6, 2.9), ylim=(10, 2500), xlabel=r"$J^2/\Delta_b^2$", ylabel="$L_b$")
+    b.add_artist(b.legend(handles=hm, loc="upper left", handlelength=1.0))
+    b.legend(handles=hf, loc="lower right", handlelength=1.6)
+    panel(b, "b", "point fields")
+    Ls4 = [128, 256, 512, 1024]
+    c, d = ax[1]
+    t = B["gauss"]["sizes"]
+    Ls = sorted(t, key=int)
+    hs = [c.plot([int(L) for L in Ls], [t[L]["Delta_b"] for L in Ls], "s--", color=GREY, mfc="white", mew=0.8, ms=3.4, lw=0.9,
+                 label="Gaussian")[0]]
+    for ell in (1, 5, 10, 20, 50):
+        q = B[f"lines_l{ell}"]
+        t = q["sizes"]
+        Ls = sorted(t, key=int)
+        hs.append(c.errorbar([int(L) for L in Ls], [t[L]["Delta_b"] for L in Ls], [t[L]["err"] for L in Ls], fmt="o-",
+                             color=ECOL[ell], ms=3.4, lw=1.0, label=f"$\\ell$ = {ell}", **EB))
+        d.errorbar([int(L) for L in Ls], [t[L]["hk_b"] for L in Ls], [t[L]["err"] / q["s_eff"] for L in Ls], fmt="o-",
+                   color=ECOL[ell], ms=3.4, lw=1.0, **EB)
+    for z in (c, d):
+        log2_L_axis(z, Ls4)
+        z.set_xlabel("$L$")
+    c.set(ylabel=r"$\Delta_{\rm eff}/J$ at breakup", ylim=(0.55, 2.08))
+    c.legend(handles=hs, loc="upper right", ncol=2, handlelength=1.6)
+    panel(c, "c", r"kinks on steps, $\rho$ = 0.1")
+    d.axhline(2.0, color=GREY, lw=0.7, ls=":")
+    d.text(1050, 2.04, "$h_k = 2J$", fontsize=7, color=MUTED, ha="right", va="bottom")
+    d.set(ylabel=r"$h_k/J$ at breakup", ylim=(0.38, 2.42))
+    panel(d, "d", "same data, kink field")
+    save(fig, "fig03_breakup.png")
+
+
+def fig05_r1():
+    """T = 0 response: one broken and one unbroken layer (old Fig. 7a, d)."""
+    AL = jload("stage1", "analysis", "s1_summary.json")["amplification_log"]
+    fig = newfig(1.75)
+    ax = fig.subplots(1, 2, sharey=True)
+    for a, (name, letter, desc) in zip(ax, (("amplog_gauss_D0.86", "a", f"broken: points, {DEFF} = 0.86$J$"),
+                                            ("amplog_lines_l20_D0.86", "b", f"mostly unbroken: lines, {DEFF} = 0.86$J$"))):
+        for L, d in sorted(AL[name].items(), key=lambda kv: int(kv[0])):
+            Hp, mo, se = map(np.array, (d["H"], d["m_odd"], d["m_odd_se"]))
+            a.fill_between(Hp, mo - se, mo + se, color=LCOL[int(L)], alpha=0.22, lw=0)
+            a.plot(Hp, mo, "-o", ms=1.6, color=LCOL[int(L)], lw=0.9, label=f"$L$ = {L}")
+        a.set_xscale("log")
+        a.set_xticks([1e-4, 1e-3, 1e-2, 1e-1])
+        a.set(ylim=(-0.02, 1.03), xlabel="$H/J$")
+        panel(a, letter, desc)
+    ax[0].set_ylabel(r"$\mathrm{ee}_s = m_{\rm odd}(H)$")
+    ax[0].legend(loc="upper left", handlelength=1.2)
+    save(fig, "fig05_response.png")
+
+
+def fig06_r1():
+    """Finite T, kink lines at Delta_eff = 1.1: old Fig. 8a, c (walled runs)."""
+    S = jload("stage2", "analysis_wall", "wall_summary.json")
+    fig = newfig(1.95)
+    a, c = fig.subplots(1, 2, sharex=True)
+    cfg = "main_lines_l20_p1.0_D1.1"
+    for L in (32, 64, 128):
+        s, col = S[f"{cfg}|{L}"], LCOL[L]
+        T = np.array(s["T"])
+        if np.any(np.array(s["am_hi"]) - np.array(s["am_lo"]) > 1e-4):
+            a.fill_between(T, s["am_lo"], s["am_hi"], color=col, alpha=0.18, lw=0)
+        a.errorbar(T, s["am"], s["am_se"], fmt="-o", ms=1.8, lw=1.0, color=col, **EB)
+        c.plot(T, s["f_ord"], "-", color=col, lw=1.1)
+        pc = _plain_cold(cfg, L, set(range(s["n"])))
+        keep = pc[0] <= T.max() + 0.06
+        a.plot(pc[0][keep], pc[1][keep], "--", color=col, lw=0.9)
+    panel(a, "a")
+    panel(c, "b")
+    a.set(ylim=(0, 1.02), xlabel="$k_BT/J$", xlim=(0.76, 2.24), ylabel=r"$\langle|m|\rangle$")
+    c.set(ylim=(-0.02, 1.02), xlabel="$k_BT/J$", ylabel=r"fraction with $\langle|m|\rangle \geq 0.8$")
+    hs = [Line2D([], [], color=LCOL[L], lw=1.4, label=f"$L$ = {L}") for L in (32, 64, 128)]
+    hs += [Line2D([], [], color=INK, lw=1.0, marker="o", ms=1.8, label="equilibrium"),
+           Line2D([], [], color=INK, lw=0.9, ls="--", label="plain cold start")]
+    fig.legend(handles=hs, loc="outside upper center", ncol=len(hs), handlelength=1.8, columnspacing=1.1)
+    save(fig, "fig06_finite_T.png")
+
+
+def fig04_r1():
+    S1 = jload("stage1", "analysis", "s1_summary.json")["dilution"]
+    DC = jload("stage1", "analysis", "dilution_cap.json")
+    PS = (1.0, 0.9, 0.8, 0.7)
+    LS = (128, 256, 512)
+    tau = {p: DC["kappa"][str(p)] for p in PS}   # wall-tension ratio sigma_0(p)/sigma_0(1) (tau in the paper)
+    am512 = {}
+    for fam in ("gauss", "lines_l20"):
+        R = [r for r in jsonl("stage1", "results_local", f"dil_{fam}_p1.0.jsonl") if r["L"] == 512]
+        am512[(fam, 1.0)] = (np.array(R[0]["grid_Deff"]), np.array([r["am"] for r in R]).mean(0))
+        for p in PS[1:]:
+            d = S1[f"dil_{fam}_p{p}"]["sizes"]["512"]
+            am512[(fam, p)] = (np.array(d["grid"]), np.array(d["am"]))
+    FAMS = (("gauss", "o", "-", "points"), ("lines_l20", "s", "--", "kink lines, $\\ell$ = 20"))
+    fig = newfig(1.95)
+    ax = fig.subplots(1, 3)
+    a = ax[0]
+    DMAX_LINES = 2.0  # beyond it the degenerate kink-line ground states make |m| depend on the solver's tie-break
+    for fam, mk, ls, lab in FAMS:
+        for p in PS:
+            g, m = am512[(fam, p)]
+            keep = g <= DMAX_LINES + 1e-9 if fam != "gauss" else np.ones(g.size, bool)
+            a.plot(g[keep], m[keep], color=PCOL[p], ls=ls, lw=1.0)
+    a.set_xscale("log")
+    a.set(xlim=(0.04, 2.3), ylim=(-0.02, 1.03), xlabel=r"$\Delta_{\rm eff}/J$ (per occupied site)",
+          ylabel=r"$\langle|\mathrm{ee}_s|\rangle$, largest cluster")
+    panel(a, "a", "$L$ = 512, $T$ = 0")
+    b = ax[1]
+    xl = np.log(np.geomspace(100, 650.0, 200))  # dense: a line in ln L is curved on the log y-axis
+    for fam, mk, ls, lab in FAMS:
+        for p in PS:
+            d5 = np.array([DC[fam]["d5"][str(p)][str(L)] for L in LS])
+            y, e = 1 / d5[:, 0] ** 2, 2 * d5[:, 1] / d5[:, 0] ** 3
+            b.errorbar(np.log(LS), y, e, fmt=mk, color=PCOL[p], mfc=PCOL[p] if fam == "gauss" else "white", mew=0.9,
+                       ms=3.6, **EB)
+            A, C = DC[fam]["A"][str(p)][0], DC[fam]["C"][str(p)]
+            b.plot(xl, (xl - np.log(C)) / A, color=PCOL[p], ls=ls, lw=0.9)
+    b.set_yscale("log")
+    b.set_xticks(np.log(LS))
+    b.set_xticklabels([str(L) for L in LS])
+    b.set_xticks([], minor=True)
+    b.set(xlabel="$L$", ylabel=r"$J^2/\Delta_b^2$", xlim=(xl[0], xl[-1]))
+    panel(b, "b", "5 % domain criterion")
+    c = ax[2]
+    pp = np.array(PS)
+    for fam, mk, ls, lab in FAMS:
+        r = np.array([DC[fam]["ratio"][str(p)] for p in PS])
+        c.errorbar(pp + (0.006 if fam != "gauss" else 0), r[:, 0], r[:, 1], fmt=mk, color=INK,
+                   mfc=INK if fam == "gauss" else "white", mew=0.9, ms=3.8, **EB)
+    tt = np.array([tau[p] for p in PS])
+    hc = [Line2D([], [], marker="o", ls="none", color=INK, ms=3.8, label="$A(p)/A(1)$"),
+          c.plot(pp, tt ** 2 / pp, "-", color=OI["purple"], lw=1.1, label=r"$\tau^2/p$")[0],
+          c.plot(pp, tt ** 2, ":", color=GREY, lw=1.0, label=r"$\tau^2$")[0],
+          c.plot(pp, tt, "^", color=GREY, ms=3.8, label=r"$\tau$")[0]]
+    c.set_yscale("log")
+    c.set(ylim=(0.008, 1.5), xlabel="site occupation $p$", ylabel="ratio to $p$ = 1")
+    c.legend(handles=hc, loc="lower right", handlelength=1.4)
+    panel(c, "c", "breakup exponent")
+    hs = [Line2D([], [], color=PCOL[p], lw=1.4, label=f"$p$ = {p}") for p in PS]
+    hs += [Line2D([], [], color=INK, ls="-", marker="o", ms=3.6, lw=1.0, label="points"),
+           Line2D([], [], color=INK, ls="--", marker="s", mfc="white", ms=3.6, lw=1.0, label="kink lines, $\\ell$ = 20")]
+    fig.legend(handles=hs, loc="outside upper center", ncol=6, handlelength=1.9, columnspacing=1.2)
+    save(fig, "fig04_dilution.png")
+
+
+def fig07_r1():
+    S2 = jload("stage2", "analysis", "s2_summary.json")
+    AMP = {tuple(k.split("|")): v for k, v in S2["amp"].items()}
+    fig = newfig(2.0)
+    ax = fig.subplots(1, 2)
+    a = ax[0]
+    out = {}
+    for fam, ls, mk in (("gauss", "-", "o"), ("lines_l20", "--", "s")):
+        for p, col in PCOL.items():
+            Ds = sorted({float(k[2]) for k in AMP if k[0] == fam and float(k[1]) == p and k[3] == "128"})
+            if not Ds:
+                continue
+            key = lambda D: (fam, str(p), str(D), "128")  # noqa: E731
+            y = [AMP[key(D)]["chi"][-1] for D in Ds]
+            e = [AMP[key(D)]["se"][-1] for D in Ds]
+            a.errorbar(Ds, y, e, fmt=ls + mk, ms=3.4, lw=1.0, color=col, mfc=col if fam == "gauss" else "white",
+                       mew=0.9, **EB)
+            out[(fam, p)] = dict(zip(Ds, y))
+    a.set(xlabel=r"$\Delta_{\rm eff}/J$", ylabel=r"$\chi = d\,\mathrm{ee}_s/d\,\mathrm{ee}_g$ at $\mathrm{ee}_g = 0$",
+          ylim=(0, 8.0), xlim=(-0.06, 1.56))
+    hs = [Line2D([], [], color=PCOL[p], lw=1.4, label=f"$p$ = {p}") for p in PCOL]
+    hs += [Line2D([], [], color=INK, ls="-", marker="o", ms=3.4, lw=1.0, label="points"),
+           Line2D([], [], color=INK, ls="--", marker="s", mfc="white", ms=3.4, lw=1.0, label="kink lines")]
+    a.legend(handles=[hs[0], hs[3], hs[1], hs[4], hs[2], hs[5]], loc="lower left", ncol=3, handlelength=1.5,
+             columnspacing=0.8, borderaxespad=0.1)
+    panel(a, "a", "$k_BT/J$ = 3.31, $L$ = 128")
+    b = ax[1]
+    cmap = plt.get_cmap("viridis")
+    DCOL = {0.0: cmap(0.0), 1.1: cmap(0.62)}
+    g = np.linspace(-0.45, 0.7, 50)
+    b.plot(g, g, color=GREY, lw=0.8, ls="--")
+    b.axhline(0, color=GREY, lw=0.5)
+    b.axvline(0, color=GREY, lw=0.5)
+    for k, e in sorted(S2["ees"].items()):
+        p, D = map(float, k.split("|"))
+        if D not in DCOL:
+            continue
+        b.errorbar(e["eeg"], e["ees"], e["se"], fmt=("-o" if p == 1.0 else ":D"), ms=3.0, lw=1.0, color=DCOL[D],
+                   mfc=DCOL[D] if p == 1.0 else "white", mew=0.9, **EB)
+    b.set(xlabel=r"gas-phase $\mathrm{ee}_g$", ylabel=r"surface $\mathrm{ee}_s$", xlim=(-0.45, 0.7), ylim=(-1.0, 1.02))
+    hd = [Line2D([], [], color=DCOL[D], lw=1.4, label=f"{D:g}") for D in DCOL]
+    lg = b.legend(handles=hd, loc="upper left", title=DEFF, handlelength=1.3, alignment="left")
+    b.add_artist(lg)
+    b.plot(EXPT[:, 0], EXPT[:, 1], "s", ms=4.4, mfc="none", mec=OI["verm"], mew=1.0, zorder=5)
+    hp = [Line2D([], [], color=OI["verm"], ls="none", marker="s", mfc="none", ms=4.4, label="Asp/Cu(111), exp."),
+          Line2D([], [], color=INK, ls="-", marker="o", ms=3.0, lw=1.0, label="$p$ = 1"),
+          Line2D([], [], color=INK, ls=":", marker="D", mfc="white", ms=3.0, lw=1.0, label="$p$ = 0.8"),
+          Line2D([], [], color=GREY, ls="--", lw=0.8, label="no amplification")]
+    b.legend(handles=hp, loc="lower right", handlelength=1.8)
+    panel(b, "b", "Gaussian points, $L$ = 128")
+    save(fig, "fig07_above_Tc.png")
+    return out
+
+
+# figures of the revision (numbered as in the text); fig02 (stage1/snapshots_fig.py) and fig08 (stage3/regime_map.py) come from PAPER=1 runs
+FIGS = dict(fig01=fig01, fig03=fig03_r1, fig04=fig04_r1, fig05=fig05_r1, fig06=fig06_r1, fig07=fig07_r1)
+# figures of the submitted version, kept for the archive
+OLD_FIGS = dict(old02=fig02, old04=fig04, old05=fig05, old06=fig06, old07=fig07, old08=fig08_wall, old08_submitted=fig08, old09=fig09)
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     print(f"font: {FAM}")
     for name in (sys.argv[1:] or FIGS):
-        r = FIGS[name]()
+        r = {**FIGS, **OLD_FIGS}[name]()
         if r:
             print(f"  {name} numbers: {r}")

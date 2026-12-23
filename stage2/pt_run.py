@@ -99,6 +99,8 @@ def main():
     ap.add_argument("--save-blocks", action="store_true")
     ap.add_argument("--max-hours", type=float, default=1e9)
     ap.add_argument("--ex-every", type=int, default=10, help="sweeps between exchange attempts (divides 10)")
+    ap.add_argument("--kmin", type=int, default=0, help="first realisation (to split a cell over jobs)")
+    ap.add_argument("--wall", action="store_true", help="hot starts confined to q <= 0.7 (broken region)")
     ap.add_argument("--device", default=None)
     ap.add_argument("--no-compile", action="store_true")
     args = ap.parse_args()
@@ -129,7 +131,7 @@ def main():
             lo, hi, nhot, ncold, _ = PT_CONFIGS[name]
             nhot = args.nhot if args.nhot is not None else nhot
             ncold = args.ncold if args.ncold is not None else ncold
-            for k in range(max(nhot, ncold)):
+            for k in range(args.kmin, max(nhot, ncold)):
                 for st in ("hot", "cold"):
                     if k < (nhot if st == "hot" else ncold) and (name, L, k, st) not in done:
                         items.append((L, name, k, st))
@@ -171,6 +173,10 @@ def main():
         seed = zlib.crc32(f"pt|{name}|{L}|{batch[0][2]}|{batch[0][3]}|{len(batch)}".encode())
         pt = PT(L, np.array(h_), Ts, occ=np.array(occ_), device=args.device, seed=seed, compile=not args.no_compile)
         pt.set_spins(np.concatenate(s0_))
+        if args.wall:
+            if any(it[3] != "hot" for it in batch):
+                raise SystemExit("--wall is for hot starts only (use --ncold 0)")
+            pt.set_wall(np.array(ref_), "br")
         res = pt.run(sw, every=every, block=block, ex_every=args.ex_every, ref=np.array(ref_))
         pt.check()
         dg = pt.diagnostics()
@@ -190,6 +196,9 @@ def main():
                     row[f"{q}_err"] = e[r_i].tolist()
                 row["acc"] = [round(float(a), 4) for a in dg["acc"]]
                 row["trips"] = float(dg["trips"][r_i])
+                if args.wall:
+                    row["wall"] = "br"
+                    row["wall_rej"] = float(pt.bt.wall_rej.view(pt.R, pt.M)[r_i].mean() / pt.bt.wall_try)
                 f.write(json.dumps(row) + "\n")
         if args.save_blocks:
             os.makedirs(os.path.join(args.out, "pt_blocks"), exist_ok=True)

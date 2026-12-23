@@ -1,0 +1,4 @@
+L=256 indep      n=100 reversed fraction: median 0.100 quartiles 0.040 0.246 zero: 0
+L=256 alt        n=100 reversed fraction: median 0.010 quartiles 0.008 0.014 zero: 0
+L=256 stack4     n=100 reversed fraction: median 0.131 quartiles 0.075 0.243 zero: 0
+L=256 stack4alt  n=100 reversed fraction: median 0.032 quartiles 0.023 0.055 zero: 0

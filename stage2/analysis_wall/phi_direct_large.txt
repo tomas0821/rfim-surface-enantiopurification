@@ -1,0 +1,3 @@
+32 outliers 5 | with hot and cold 4 of which hot, cold occupations differ by > 0.5 replica: 2 | hot only 1 of which changed by > 30% between run parts: 1
+64 outliers 20 | with hot and cold 9 of which hot, cold occupations differ by > 0.5 replica: 7 | hot only 11 of which changed by > 30% between run parts: 6
+128 outliers 4 | with hot and cold 2 of which hot, cold occupations differ by > 0.5 replica: 2 | hot only 2 of which changed by > 30% between run parts: 0

@@ -59,6 +59,12 @@ class PT:
             self.bt.set_spins(np.repeat(a, self.M, axis=0) if a.shape[0] == self.R else a)
         return self
 
+    def set_wall(self, ref, side, qc=0.7):
+        """Hard wall for every replica (Batch.set_wall); ref (R, N). Exchanges swap temperatures, never spins, so they
+        keep every replica inside its region."""
+        self.bt.set_wall(np.repeat(np.asarray(ref, float).reshape(self.R, -1), self.M, axis=0), side, qc)
+        return self
+
     def _apply_temperatures(self):
         T = self.Ts[self.temp_of].reshape(-1)
         self.bt.T = T

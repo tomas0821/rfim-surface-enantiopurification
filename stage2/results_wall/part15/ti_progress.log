@@ -1,0 +1,10 @@
+2026-12-22 17:01:26 TI: 60 (config, L, k, branch) rows to do, 0.80 T spin updates
+2026-12-22 17:03:14 weak_lines_l20_D0.75 L=128 ord: 4 realisations (k=10..13), 108 T, 1.30 G/s incl. ground states, 109 s
+2026-12-22 17:05:00 weak_lines_l20_D0.75 L=128 ord: 4 realisations (k=14..17), 108 T, 1.34 G/s incl. ground states, 106 s
+2026-12-22 17:05:54 weak_lines_l20_D0.75 L=128 ord: 2 realisations (k=18..19), 108 T, 1.32 G/s incl. ground states, 54 s
+2026-12-22 17:09:30 weak_lines_l20_D0.75 L=128 high: 10 realisations (k=10..19), 35 T, 1.32 G/s incl. ground states, 216 s
+2026-12-22 17:10:12 weak_lines_l20_D0.75 L=64 ord: 10 realisations (k=10..19), 66 T, 1.30 G/s incl. ground states, 42 s
+2026-12-22 17:11:09 weak_lines_l20_D0.75 L=64 high: 10 realisations (k=10..19), 35 T, 1.26 G/s incl. ground states, 57 s
+2026-12-22 17:11:19 weak_lines_l20_D0.75 L=32 ord: 10 realisations (k=10..19), 55 T, 1.09 G/s incl. ground states, 10 s
+2026-12-22 17:11:45 weak_lines_l20_D0.75 L=32 high: 10 realisations (k=10..19), 35 T, 0.70 G/s incl. ground states, 26 s
+2026-12-22 17:11:45 finished in 0.17 h

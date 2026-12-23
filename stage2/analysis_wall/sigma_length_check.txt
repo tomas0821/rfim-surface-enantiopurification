@@ -1,0 +1,25 @@
+lines D=1.10 L= 64 T*_m=1.616+-0.014 est=1.769 est-meas=+0.15  L_b(est at T*_m)/L=1.21  L_b(T=0)=304  L_b(0)/L=4.7
+lines D=1.10 L=128 T*_m=1.289+-0.023 est=1.270 est-meas=-0.02  L_b(est at T*_m)/L=0.97  L_b(T=0)=304  L_b(0)/L=2.4
+lines D=1.30 L= 64 T*_m=1.424+-0.017 est=1.666 est-meas=+0.24  L_b(est at T*_m)/L=1.27  L_b(T=0)=179  L_b(0)/L=2.8
+lines D=1.30 L=128 T*_m=1.012+-0.026 est=0.994 est-meas=-0.02  L_b(est at T*_m)/L=0.98  L_b(T=0)=179  L_b(0)/L=1.4
+gauss D=0.50 L= 64 T*_m=1.866+-0.014 est=1.582 est-meas=-0.28  L_b(est at T*_m)/L=0.26  L_b(T=0)=12760  L_b(0)/L=199.4
+gauss D=0.50 L=128 T*_m=1.719+-0.010 est=1.461 est-meas=-0.26  L_b(est at T*_m)/L=0.25  L_b(T=0)=12760  L_b(0)/L=99.7
+lines D=0.50 L= 64 T*_m=2.080+-0.016 est=2.052 est-meas=-0.03  L_b(est at T*_m)/L=0.93  L_b(T=0)=395544  L_b(0)/L=6180.4
+lines D=0.50 L=128 T*_m=1.966+-0.023 est=1.867 est-meas=-0.10  L_b(est at T*_m)/L=0.66  L_b(T=0)=395544  L_b(0)/L=3090.2
+lines D=0.75 L= 64 T*_m=1.923+-0.028 est=1.938 est-meas=+0.01  L_b(est at T*_m)/L=1.03  L_b(T=0)=2607  L_b(0)/L=40.7
+lines D=0.75 L=128 T*_m=1.733+-0.034 est=1.641 est-meas=-0.09  L_b(est at T*_m)/L=0.78  L_b(T=0)=2607  L_b(0)/L=20.4
+main_lines_l20_p1.0_D1.1|32 band max 0.0 at T 1.5 | at 1.5: [0.97, 0.97, 0.97] | IQR [1.867 2.059] | aligned 200 below 6
+main_lines_l20_p1.0_D1.1|64 band max 0.0 at T 0.8 | at 1.5: [0.788, 0.788, 0.788] | IQR [1.455 1.734] | aligned 199 below 0
+main_lines_l20_p1.0_D1.1|128 band max 0.004 at T 0.8 | at 1.5: [0.362, 0.362, 0.363] | IQR [1.129 1.435] | aligned 194 below 11
+main_lines_l20_p1.0_D1.3|32 band max 0.0 at T 1.5 | at 1.5: [0.935, 0.935, 0.935] | IQR [1.742 2.   ] | aligned 200 below 15
+main_lines_l20_p1.0_D1.3|64 band max 0.002 at T 0.95 | at 1.5: [0.592, 0.593, 0.593] | IQR [1.22  1.584] | aligned 194 below 3
+main_lines_l20_p1.0_D1.3|128 band max 0.042 at T 1.275 | at 1.5: [0.257, 0.258, 0.29] | IQR [0.695 1.208] | aligned 161 below 17
+weak_gauss_D0.5|32 band max 0.0 at T 1.75 | at 1.5: [0.948, 0.948, 0.948] | IQR [1.975 2.04 ] | aligned 20 below 0
+weak_gauss_D0.5|64 band max 0.0 at T 1.75 | at 1.5: [0.877, 0.877, 0.877] | IQR [1.834 1.909] | aligned 20 below 3
+weak_gauss_D0.5|128 band max 0.0 at T 1.75 | at 1.5: [0.607, 0.607, 0.607] | IQR [1.677 1.752] | aligned 20 below 14
+weak_lines_l20_D0.5|32 band max 0.0 at T 1.75 | at 1.5: [0.964, 0.964, 0.964] | IQR [2.103 2.186] | aligned 20 below 0
+weak_lines_l20_D0.5|64 band max 0.0 at T 1.75 | at 1.5: [0.963, 0.963, 0.963] | IQR [2.025 2.103] | aligned 20 below 0
+weak_lines_l20_D0.5|128 band max 0.0 at T 1.75 | at 1.5: [0.921, 0.921, 0.921] | IQR [1.898 1.991] | aligned 20 below 1
+weak_lines_l20_D0.75|32 band max 0.0 at T 1.75 | at 1.5: [0.962, 0.962, 0.962] | IQR [1.98  2.149] | aligned 20 below 0
+weak_lines_l20_D0.75|64 band max 0.0 at T 1.75 | at 1.5: [0.92, 0.92, 0.92] | IQR [1.82  1.971] | aligned 20 below 2
+weak_lines_l20_D0.75|128 band max 0.0 at T 1.2 | at 1.5: [0.901, 0.901, 0.901] | IQR [1.616 1.767] | aligned 20 below 1

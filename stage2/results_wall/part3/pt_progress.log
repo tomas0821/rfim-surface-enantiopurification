@@ -1,0 +1,16 @@
+2026-12-22 10:14:05 PT: 67 (config, L, k, start) rows to do, 10.43 T spin updates; ladders /scratch/global/tomas.rojas_s/rfim/stage2/pt_ladders_wall.json, exchange every 1 sweeps
+2026-12-22 10:31:52 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=0h..4h), M=95, prep 0 s, run 1067 s, 0.73 G/s; acceptance min 0.47 median 0.64; round trips/row median 7.0
+2026-12-22 10:49:36 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=5h..9h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.57 median 0.65; round trips/row median 6.0
+2026-12-22 11:07:19 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=10h..14h), M=95, prep 0 s, run 1063 s, 0.73 G/s; acceptance min 0.57 median 0.65; round trips/row median 17.0
+2026-12-22 11:25:03 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=15h..19h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.51 median 0.65; round trips/row median 12.0
+2026-12-22 11:42:47 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=20h..24h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.57 median 0.64; round trips/row median 3.0
+2026-12-22 12:00:31 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=25h..29h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.57 median 0.64; round trips/row median 3.0
+2026-12-22 12:18:16 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=30h..34h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.57 median 0.64; round trips/row median 2.0
+2026-12-22 12:36:00 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=35h..39h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.53 median 0.64; round trips/row median 4.0
+2026-12-22 12:53:43 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=40h..44h), M=95, prep 0 s, run 1063 s, 0.73 G/s; acceptance min 0.58 median 0.64; round trips/row median 8.0
+2026-12-22 13:11:28 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=45h..49h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.40 median 0.64; round trips/row median 4.0
+2026-12-22 13:29:12 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=50h..54h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.55 median 0.64; round trips/row median 1.0
+2026-12-22 13:46:56 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=55h..59h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.57 median 0.65; round trips/row median 4.0
+2026-12-22 14:04:40 main_lines_l20_p1.0_D1.3 L=128: 5 rows (k=60h..64h), M=95, prep 0 s, run 1064 s, 0.73 G/s; acceptance min 0.53 median 0.64; round trips/row median 0.0
+2026-12-22 14:12:06 main_lines_l20_p1.0_D1.3 L=128: 2 rows (k=65h..66h), M=95, prep 0 s, run 445 s, 0.70 G/s; acceptance min 0.53 median 0.64; round trips/row median 0.5
+2026-12-22 14:12:06 finished in 3.97 h

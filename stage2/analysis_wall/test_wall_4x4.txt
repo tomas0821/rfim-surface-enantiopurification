@@ -1,0 +1,14 @@
+1. gauss     ord: max|z| 1.69 chi2/n 0.80
+1. gauss     br : max|z| 2.99 chi2/n 2.09
+2. gauss    : max |Phi - exact| 0.007; <|m|> error 0.0006   3. unrestricted (submitted formula): 0.0730
+1. vacancies ord: max|z| 1.74 chi2/n 0.66
+1. vacancies br : max|z| 2.26 chi2/n 1.03
+2. vacancies: max |Phi - exact| 0.007; <|m|> error 0.0003   3. unrestricted (submitted formula): 0.0800
+1. line      ord: max|z| 2.25 chi2/n 1.14
+1. line      br : max|z| 1.78 chi2/n 0.43
+2. line     : max |Phi - exact| 0.007; <|m|> error 0.0003   3. unrestricted (submitted formula): 0.0705
+all 240: max|z| 2.99 chi2/n 1.02 WALL TESTS PASSED
+
+real	1m33.846s
+user	1m11.920s
+sys	0m20.349s

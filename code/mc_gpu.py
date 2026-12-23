@@ -97,6 +97,7 @@ class Batch:
         self.compiled = bool(compile)
         self.s = None
         self.sweeps_done = 0
+        self.wall = None  # set_wall(): hard wall in the overlap with a reference configuration
 
     # ---------------------------------------------------------------------------------------------- state ---------
     def set_spins(self, start="hot"):
@@ -118,6 +119,25 @@ class Batch:
         self.sweeps_done = 0
         return self
 
+    def set_wall(self, ref, side, qc=0.7):
+        """Restrict each system to one side of the overlap q = sum_i s_i ref_i / N_occ: side 'ord' keeps q > qc, side
+        'br' keeps q <= qc (complementary, mutually exclusive regions). A colour update that would leave the region is
+        rejected as a whole. Each colour update is reversible with respect to the Boltzmann weight (its sites do not
+        interact), so with this rejection it stays reversible with respect to the weight restricted to the region."""
+        R = self.ref_tensor(ref).to(self.dtype) * self.occ
+        k = torch.floor(qc * self.n_occ + 1e-9).to(self.dtype)
+        self.wall = (R, k, {"ord": True, "br": False}[side])
+        self.wall_try = 0
+        self.wall_rej = torch.zeros(self.B, dtype=torch.float64, device=self.device)
+        if not bool(self._inside(self.s).all()):
+            raise ValueError("a starting configuration lies outside the wall")
+        return self
+
+    def _inside(self, s):
+        R, k, above = self.wall
+        S = (s * R).sum((1, 2))  # exact: an integer far below 2^24
+        return (S > k) if above else (S <= k)
+
     def spins(self):
         return self.s.to(torch.int8).cpu().numpy().reshape(self.B, -1)
 
@@ -129,7 +149,13 @@ class Batch:
             for c in (0, 1):
                 r = randoms(c) if randoms is not None else torch.rand(
                     self.B, self.L, self.L, generator=self.gen, device=self.device, dtype=self.dtype)
-                s = self._step(s, c, r)
+                new = self._step(s, c, r)
+                if self.wall is not None:
+                    ok = self._inside(new)
+                    self.wall_try += 1
+                    self.wall_rej += (~ok).to(torch.float64)
+                    new = torch.where(ok.view(-1, 1, 1), new, s)
+                s = new
         self.s = s
         self.sweeps_done += n
         return self

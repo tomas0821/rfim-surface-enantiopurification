@@ -7,8 +7,8 @@ along [10] (ρ = 0.1). Bottom row: kink lines at Δ_eff = 1.6, where they break 
 Stage 1); decoupled terraces (J' = 0 across steps every W = 8 rows) + Gaussian points at Δ_eff = 1.05.
 Run with the PyMaxflow venv:  ~/.venvs/rfim/bin/python stage1/snapshots_fig.py
 Writes figures/stage1_snapshots.png and prints |m| and the minority fraction per panel.
-PAPER=1: same ground states, drawn at print size for the manuscript (5.0 in wide, 3 x 4 grid, Arial 7-8 pt, 300 dpi)
--> manuscript/figures/fig03_snapshots.png (style as manuscript/paper_figures.py).
+PAPER=1: same ground states, drawn at print size for the manuscript (5.0 in wide, 2 x 4 grid, Arial 7-8 pt, 300 dpi)
+-> manuscript/figures/fig02_snapshots.png (style as manuscript/paper_figures.py).
 """
 import os
 import sys
@@ -41,7 +41,7 @@ INK, MUTED = "#191919", "#666666"
 CMAP = ListedColormap(["#f47230", "#257de0", "#ffffff", "#b8b8b8"])
 
 PAPER = bool(os.environ.get("PAPER"))
-if PAPER:  # print size for the manuscript (5.0 in wide, 3 x 4 grid, Arial 7-8 pt); computation unchanged
+if PAPER:  # print size for the manuscript (5.0 in wide, 2 x 4 grid, Arial 7-8 pt); computation unchanged
     import glob  # noqa: E402
     from matplotlib import font_manager as fm  # noqa: E402
 
@@ -51,16 +51,17 @@ if PAPER:  # print size for the manuscript (5.0 in wide, 3 x 4 grid, Arial 7-8 p
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": [_fam, "DejaVu Sans"], "font.size": 7,
                          "mathtext.fontset": "custom" if _fam == "Arial" else "dejavusans", "mathtext.rm": _fam,
                          "mathtext.it": f"{_fam}:italic", "mathtext.bf": f"{_fam}:bold", "mathtext.fallback": "stixsans"})
+    PANELS = [q for i, q in enumerate(PANELS) if i not in (3, 6)]   # revision 1: 2 x 4 panels
     PW, GAPX, LM = 1.16, 0.1, 0.03            # panel width, column gap, left margin (in)
     TB, GAPY, TM = 0.44, 0.12, 0.03           # title block above each image, row gap, top margin (in)
     FW = 5.0
-    FH = TM + 3 * (TB + PW) + 2 * GAPY + 0.03
+    FH = TM + 2 * (TB + PW) + GAPY + 0.22
     fig = plt.figure(figsize=(FW, FH))
-    pos = [(r, c) for r in range(3) for c in range(4)]
+    pos = [(r, c) for r in range(2) for c in range(4)]
     AX = [fig.add_axes([(LM + c * (PW + GAPX)) / FW, (FH - TM - (r + 1) * (TB + PW) - r * GAPY + 0) / FH, PW / FW, PW / FH])
           for r, c in pos[:len(PANELS)]]
-    NAMES = ["Gaussian points", "point kinks, $\\rho$ = 0.3", "lines $\\ell$ = 5, [10]", "lines $\\ell$ = 20, [10]",
-             "lines $\\ell$ = 50, [10]", "lines $\\ell$ = 20, [10]", "lines $\\ell$ = 50, [10]", "lines $\\ell$ = 20, [11]",
+    NAMES = ["Gaussian points", "point kinks, $\\rho$ = 0.3", "lines $\\ell$ = 5, [10]",
+             "lines $\\ell$ = 50, [10]", "lines $\\ell$ = 20, [10]", "lines $\\ell$ = 20, [11]",
              "20 % vacancies", "decoupled terraces"]
 else:
     fig, ax = plt.subplots(2, 5, figsize=(15, 8.4))
@@ -117,14 +118,9 @@ for jp, (a, (name, ttl, DEFF)) in enumerate(zip(AX, PANELS)):
     print(f"{name:16s} D {DEFF:4.2f} |m| {abs(m):.3f}  minority {np.mean(s[reg] != np.sign(m)):.3f}  lambda {lam:.3f}")
 handles = [plt.Rectangle((0, 0), 1, 1, fc=c, ec=MUTED, lw=0.5) for c in ("#257de0", "#f47230", "#ffffff", "#b8b8b8")]
 LABELS = ["majority enantiomer", "minority enantiomer", "vacancy", "outside the largest cluster"]
-if PAPER:  # legend in the two free slots of the last row
-    x0 = (LM + 2 * (PW + GAPX)) / FW
-    y0 = (FH - TM - 3 * (TB + PW) - 2 * GAPY) / FH
-    lax = fig.add_axes([x0, y0, (2 * PW + GAPX) / FW, PW / FH])
-    lax.axis("off")
-    lax.legend(handles, LABELS, loc="center left", fontsize=7, frameon=False, handlelength=1.6, handleheight=1.1,
-               labelspacing=0.6, title=f"$L$ = {L}, $T$ = 0, one realization per panel", title_fontsize=7,
-               alignment="left")
+if PAPER:  # legend in the strip below the panels
+    fig.legend(handles[:3] + handles[3:], LABELS, loc="lower center", ncol=4, fontsize=7, frameon=False, handlelength=1.4,
+               handleheight=1.0, columnspacing=1.2, borderaxespad=0.1)
 else:
     fig.legend(handles, LABELS, loc="lower center", ncol=4, fontsize=8.5, bbox_to_anchor=(0.5, 0.0))
 if not PAPER:
@@ -132,12 +128,12 @@ if not PAPER:
                  "Top: equal Δ_eff = 1.05. Bottom: kink lines where they break, dilution, decoupled terraces.",
                  fontsize=9.5, color=INK)
 if PAPER:  # exactly 5.0 in wide: no tight bbox
-    _out = os.path.join(ROOT, "manuscript", "figures", "fig03_snapshots.png")
+    _out = os.path.join(ROOT, "manuscript", "figures", "fig02_snapshots.png")
     fig.savefig(_out, dpi=300, bbox_inches=None, facecolor="white")
     from PIL import Image  # noqa: E402
 
     Image.open(_out).convert("RGB").save(_out, dpi=(300, 300))  # opaque white, no alpha
-    print(f"figure: manuscript/figures/fig03_snapshots.png ({FW:.2f} x {FH:.2f} in)")
+    print(f"figure: manuscript/figures/fig02_snapshots.png ({FW:.2f} x {FH:.2f} in)")
 else:
     fig.subplots_adjust(left=0.01, right=0.99, top=0.87, bottom=0.07, hspace=0.38, wspace=0.06)
     fig.savefig(os.path.join(ROOT, "figures", "stage1_snapshots.png"), dpi=200, bbox_inches=None)

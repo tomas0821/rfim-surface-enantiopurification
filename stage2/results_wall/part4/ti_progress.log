@@ -1,0 +1,25 @@
+2026-12-22 09:17:35 TI: 134 (config, L, k, branch) rows to do, 4.53 T spin updates
+2026-12-22 09:19:29 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=67..70), 114 T, 1.31 G/s incl. ground states, 114 s
+2026-12-22 09:21:21 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=71..74), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:23:12 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=75..78), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:25:03 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=79..82), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:26:54 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=83..86), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:28:45 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=87..90), 114 T, 1.35 G/s incl. ground states, 111 s
+2026-12-22 09:30:37 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=91..94), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:32:28 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=95..98), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:34:19 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=99..102), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:36:10 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=103..106), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:38:01 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=107..110), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:39:53 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=111..114), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:41:44 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=115..118), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:43:35 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=119..122), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:45:26 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=123..126), 114 T, 1.35 G/s incl. ground states, 111 s
+2026-12-22 09:47:17 main_lines_l20_p1.0_D1.3 L=128 ord: 4 realisations (k=127..130), 114 T, 1.34 G/s incl. ground states, 111 s
+2026-12-22 09:48:41 main_lines_l20_p1.0_D1.3 L=128 ord: 3 realisations (k=131..133), 114 T, 1.34 G/s incl. ground states, 84 s
+2026-12-22 09:53:37 main_lines_l20_p1.0_D1.3 L=128 high: 13 realisations (k=67..79), 37 T, 1.33 G/s incl. ground states, 295 s
+2026-12-22 09:58:32 main_lines_l20_p1.0_D1.3 L=128 high: 13 realisations (k=80..92), 37 T, 1.33 G/s incl. ground states, 296 s
+2026-12-22 10:03:27 main_lines_l20_p1.0_D1.3 L=128 high: 13 realisations (k=93..105), 37 T, 1.33 G/s incl. ground states, 295 s
+2026-12-22 10:08:23 main_lines_l20_p1.0_D1.3 L=128 high: 13 realisations (k=106..118), 37 T, 1.33 G/s incl. ground states, 295 s
+2026-12-22 10:13:18 main_lines_l20_p1.0_D1.3 L=128 high: 13 realisations (k=119..131), 37 T, 1.33 G/s incl. ground states, 295 s
+2026-12-22 10:14:06 main_lines_l20_p1.0_D1.3 L=128 high: 2 realisations (k=132..133), 37 T, 1.26 G/s incl. ground states, 48 s
+2026-12-22 10:14:06 finished in 0.94 h
